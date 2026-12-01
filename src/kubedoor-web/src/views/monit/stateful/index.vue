@@ -568,6 +568,18 @@
               停止查看
             </el-button>
             <el-button size="small" @click="clearLogs">清空日志</el-button>
+            <el-select
+              v-model="logTailLines"
+              size="small"
+              style="width: 105px"
+            >
+              <el-option
+                v-for="size in logLineOptions"
+                :key="size"
+                :label="`${size}行`"
+                :value="size"
+              />
+            </el-select>
             <el-button size="small" @click="scrollToBottom"
               >滚动到底部</el-button
             >
@@ -725,6 +737,8 @@ const expandedRowKeys = ref<string[]>([]);
 // 日志查看相关（复用 monit/index.vue）
 const logDialogVisible = ref(false);
 const logMessages = ref<string[]>([]);
+const logTailLines = ref(100);
+const logLineOptions = [100, 200, 500, 1000, 2000];
 const isLogConnected = ref(false);
 const logConnecting = ref(false);
 const logSocket = ref<WebSocket | null>(null);
@@ -1245,7 +1259,9 @@ const startLogStream = () => {
   const wsUrl = createPodLogStreamUrl(
     currentPodInfo.value.env,
     currentPodInfo.value.namespace,
-    currentPodInfo.value.name
+    currentPodInfo.value.name,
+    currentPodInfo.value.container || undefined,
+    logTailLines.value
   );
   logSocket.value = new WebSocket(wsUrl);
   logSocket.value.onopen = () => {

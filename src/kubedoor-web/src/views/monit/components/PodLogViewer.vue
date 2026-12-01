@@ -60,6 +60,19 @@
             停止查看
           </el-button>
           <el-button size="small" @click="clearLogs">清空日志</el-button>
+          <el-select
+            v-model="logTailLines"
+            size="small"
+            style="width: 105px"
+            :disabled="isAllPodsMode"
+          >
+            <el-option
+              v-for="size in logLineOptions"
+              :key="size"
+              :label="`${size}行`"
+              :value="size"
+            />
+          </el-select>
           <el-button size="small" @click="scrollToBottom">滚动到底部</el-button>
           <el-button
             size="small"
@@ -218,6 +231,8 @@ const selectedPod = ref<string>(ALL_PODS);
 const selectedContainer = ref("");
 
 const logMessages = ref<LogEntry[]>([]);
+const logTailLines = ref(100);
+const logLineOptions = [100, 200, 500, 1000, 2000];
 const isLogConnected = ref(false);
 const logConnecting = ref(false);
 const logSocket = ref<WebSocket | null>(null);
@@ -397,7 +412,8 @@ const startAllPodsLogStream = () => {
       target.value.env,
       target.value.namespace,
       pod.name,
-      container
+      container,
+      logTailLines.value
     );
     const socket = new WebSocket(wsUrl);
 
@@ -450,7 +466,8 @@ const startLogStream = () => {
     target.value.env,
     target.value.namespace,
     activePodName.value,
-    selectedContainer.value || undefined
+    selectedContainer.value || undefined,
+    logTailLines.value
   );
 
   logSocket.value = new WebSocket(wsUrl);

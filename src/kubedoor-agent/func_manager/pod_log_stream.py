@@ -1,7 +1,7 @@
 """
 Pod 实时日志:master 转来的 start_pod_logs / stop_pod_logs,在 agent 上 follow 容器日志并推回 master
 
-master → agent:{"type": "start_pod_logs", "connection_id", "namespace", "pod_name", "container"}
+master → agent:{"type": "start_pod_logs", "connection_id", "namespace", "pod_name", "container", "lines"}
                {"type": "stop_pod_logs", "connection_id"}
 agent → master:{"type": "pod_logs", "connection_id", "status": "connected"}
                {"type": "pod_logs", "connection_id", "pod_name", "container", "log": "行1\\n行2"}
@@ -63,12 +63,16 @@ class PodLogStreamer:
                 and isinstance(container, str)):
             self._reply_error(ws, connection_id, "参数错误")
             return
+        try:
+            lines = max(100, min(10000, int(data.get("lines", TAIL_LINES))))
+        except (TypeError, ValueError):
+            lines = TAIL_LINES
         if len(self.tasks) >= MAX_STREAMS:
             logger.warning(f"Pod日志流已达上限 {MAX_STREAMS} 条,拒绝 {connection_id} {namespace}/{pod_name}")
             self._reply_error(ws, connection_id, f"agent 上同时打开的日志流已达上限({MAX_STREAMS} 条),请关闭不用的日志窗口后重试")
             return
-        logger.info(f"开始Pod日志流: {connection_id} {namespace}/{pod_name} 当前 {len(self.tasks) + 1} 条")
-        task = asyncio.create_task(self._run(ws, connection_id, namespace, pod_name, container))
+        logger.info(f"开始Pod日志流: {connection_id} {namespace}/{pod_name} lines={lines} 当前 {len(self.tasks) + 1} 条")
+        task = asyncio.create_task(self._run(ws, connection_id, namespace, pod_name, container, lines))
         self.tasks[connection_id] = task
         task.add_done_callback(lambda done, cid=connection_id: self._forget(cid, done))
 
@@ -95,7 +99,7 @@ class PodLogStreamer:
         task.add_done_callback(self._background.discard)
 
     # ------------------------------------------------------------------ 日志流
-    async def _run(self, ws, connection_id, namespace, pod_name, container):
+    async def _run(self, ws, connection_id, namespace, pod_name, container, lines=TAIL_LINES):
         resp = None
         try:
             await ws.send_json({"type": "pod_logs", "connection_id": connection_id, "status": "connected"})
@@ -104,7 +108,7 @@ class PodLogStreamer:
                 namespace=namespace,
                 container=container or None,
                 follow=True,
-                tail_lines=TAIL_LINES,
+                tail_lines=lines,
                 timestamps=False,
                 _preload_content=False,
                 _request_timeout=OPEN_TIMEOUT,

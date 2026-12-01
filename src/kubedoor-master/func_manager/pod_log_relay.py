@@ -5,7 +5,7 @@ Pod 实时日志:浏览器 ⇄ master ⇄ agent
 让该 env 的 agent follow 容器日志(agent 侧见 kubedoor-agent 的 func_manager/pod_log_stream.py);
 agent 推回的 pod_logs 消息按 connection_id 放进对应浏览器的队列,由每个连接自己的发送任务原样转出去。
 
-master → agent:{"type": "start_pod_logs", "connection_id", "namespace", "pod_name", "container"}
+master → agent:{"type": "start_pod_logs", "connection_id", "namespace", "pod_name", "container", "lines"}
                {"type": "stop_pod_logs", "connection_id"}
 agent → master → 浏览器:{"type": "pod_logs", "connection_id", "status" | "log" | "error", ...}
 
@@ -148,6 +148,10 @@ class PodLogRelay:
         namespace = request.query.get("namespace")
         pod_name = request.query.get("pod_name")
         container = request.query.get("container", "")
+        try:
+            lines = max(100, min(10000, int(request.query.get("lines", "100"))))
+        except (TypeError, ValueError):
+            lines = 100
         if not all([env, namespace, pod_name]):
             return web.json_response({"error": "缺少必要参数"}, status=400)
         client = self.clients.get(env)
@@ -165,7 +169,7 @@ class PodLogRelay:
         logger.info(f"Pod日志连接建立: {conn.connection_id} env={env} {namespace}/{pod_name}")
         try:
             start = {"type": "start_pod_logs", "connection_id": conn.connection_id,
-                     "namespace": namespace, "pod_name": pod_name, "container": container}
+                     "namespace": namespace, "pod_name": pod_name, "container": container, "lines": lines}
             if not await self._send_agent(env, start):
                 conn.ended = True
                 self._finish(conn, _error(conn.connection_id, f"发送到集群 {env} 的 agent 失败"))

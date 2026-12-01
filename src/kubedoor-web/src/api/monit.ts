@@ -162,13 +162,15 @@ export const createPodLogStreamUrl = (
   env: string,
   namespace: string,
   podName: string,
-  container?: string
+  container?: string,
+  lines: number = 100
 ) => {
   const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
   const host = window.location.host;
-  let url = `${protocol}//${host}/ws/pod-logs?env=${env}&namespace=${namespace}&pod_name=${podName}`;
+  const safeLines = Math.max(100, Math.min(10000, Math.floor(lines) || 100));
+  let url = `${protocol}//${host}/ws/pod-logs?env=${encodeURIComponent(env)}&namespace=${encodeURIComponent(namespace)}&pod_name=${encodeURIComponent(podName)}&lines=${safeLines}`;
   if (container) {
-    url += `&container=${container}`;
+    url += `&container=${encodeURIComponent(container)}`;
   }
   return url;
 };
