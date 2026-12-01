@@ -25,6 +25,7 @@ from multidict import MultiDict
 from istio_route import handlers as istio_handlers
 from func_manager import namespace_cache
 from func_manager import prom_overview
+from func_manager import app_monitor
 from func_manager import top_queries
 from func_manager import db_api
 from func_manager import silence_api
@@ -1074,6 +1075,7 @@ app.router.add_get("/api/prom_services", prom_services_handler)
 app.router.add_get("/api/prom_query", prom_query_handler)
 app.router.add_get("/api/prom_node_rank", prom_node_rank_handler)
 app.router.add_get("/api/prom_overview", prom_overview_handler)
+app_monitor.register_routes(app)  # 应用监控(/api/app_monitor/*)
 app.router.add_get("/api/stats/top10_events", top_queries.top10_events_handler)
 app.router.add_get("/api/stats/top10_pod_alerts", top_queries.top10_pod_alerts_handler)
 app.router.add_get("/api/stats/alert_daily", top_queries.alert_daily_stats_handler)

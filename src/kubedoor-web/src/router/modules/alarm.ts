@@ -13,6 +13,15 @@ export default {
   },
   children: [
     {
+      path: "/app-monitor/index",
+      name: "AppMonitor",
+      component: () => import("@/views/app-monitor/index.vue"),
+      meta: {
+        title: "应用监控",
+        icon: "ep:monitor"
+      }
+    },
+    {
       path: "/alarm/statistics",
       name: "alarm-statistics",
       component: () => import("@/views/alarm/index.vue"),
