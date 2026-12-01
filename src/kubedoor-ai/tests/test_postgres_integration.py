@@ -622,7 +622,7 @@ def test_wecom_clusters_held_questions_binding_and_cleanup_on_postgres(harness):
             assert (await store.one("SELECT count(*) AS n FROM kubedoor_ai_wecom_bind_codes WHERE username=$1", h.username))["n"] == 1
             if stale != code:
                 assert (await wecom._bind_by_code(userid, stale)).startswith("绑定码不对")
-            assert await wecom._bind_by_code(userid, code) == f"已绑定花折账号 {h.username}，之后按这个账号的权限使用机器人。"
+            assert await wecom._bind_by_code(userid, code) == f"已绑定KubeSinozo账号 {h.username}，之后按这个账号的权限使用机器人。"
             assert await member("username", "bound_by", "bind_failures") == {"username": h.username, "bound_by": h.username, "bind_failures": 0}
             assert (await wecom._bind_by_code(userid, code)).startswith("绑定码不对")
             assert (await member("bind_failures"))["bind_failures"] == 1

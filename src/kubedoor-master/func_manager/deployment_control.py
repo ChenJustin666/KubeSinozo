@@ -1,4 +1,4 @@
-"""AI 用的 Deployment 管控状态:花折准入控制会不会把副本数、资源、JVM 改写成管控表的值。
+"""AI 用的 Deployment 管控状态:KubeSinozo准入控制会不会把副本数、资源、JVM 改写成管控表的值。
 
 判断规则和准入热路径 utils.get_deploy_admis_async 一致:集群开启准入控制 + 命名空间在管控列表 +
 管控表里有该服务。另外 agent 在线时实时核实两件数据库看不到的事:准入 webhook 是否真的存在
@@ -21,7 +21,7 @@ CONTROL_COLUMNS = ("pod_count", "pod_count_ai", "pod_count_manual", "request_cpu
 _SELECT_CONTROL = ("SELECT " + ", ".join(f'"{column}"' for column in CONTROL_COLUMNS)
                    + " FROM k8s_res_control WHERE env=$1 AND namespace=$2 AND deployment=$3")
 MESSAGES = {
-    "controlled": "受花折资源管控：准入控制会把副本数、requests/limits、JVM 参数和滚动策略改写成管控表的值",
+    "controlled": "受KubeSinozo资源管控：准入控制会把副本数、requests/limits、JVM 参数和滚动策略改写成管控表的值",
     "cluster_off": "集群未开启准入控制，不受管控",
     "namespace_off": "命名空间不在准入控制的管控列表中，不受管控",
     "namespace_ignored": f"命名空间带 {IGNORE_LABEL} 标签，准入控制不处理，不受管控",

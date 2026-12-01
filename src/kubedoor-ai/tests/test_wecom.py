@@ -1549,7 +1549,7 @@ async def test_welcome_card_shows_the_last_conversation_and_a_cluster_for_the_ne
     await integration._handle_enter_chat(enter_frame())
     card = welcome_card(client)
     assert card["card_type"] == "button_interaction"
-    assert card["main_title"] == {"title": "花折 AI 助手", "desc": "默认集群：prod"}
+    assert card["main_title"] == {"title": "KubeSinozo AI 助手", "desc": "默认集群：prod"}
     assert card["sub_title_text"] == "上次对话：昨天 18:20，共 12 轮"
     assert [b["key"] for b in card["button_list"]] == ["session_new", "session_resume"]
     assert card["task_id"].startswith("session_old_")
@@ -1595,7 +1595,7 @@ async def test_welcome_for_unbound_members_uses_default_account_or_asks_for_bind
     store.unbound = None
     await integration._handle_enter_chat(enter_frame(msgid="enter-2"))
     body = client.reply_welcome.await_args.args[1]
-    assert body["msgtype"] == "text" and "尚未绑定花折账号" in body["text"]["content"]
+    assert body["msgtype"] == "text" and "尚未绑定KubeSinozo账号" in body["text"]["content"]
     assert "绑定 绑定码" in body["text"]["content"]
 
 
@@ -1939,7 +1939,7 @@ async def test_member_binds_itself_with_a_code_from_the_web():
     client = connect(integration)
     # 手机输入法打出的全角数字和冒号也认
     await integration._handle_text(text_frame("wx-bob", "绑定：０４２１３７"))
-    assert last_reply(client) == "已绑定花折账号 alice，之后按这个账号的权限使用机器人。"
+    assert last_reply(client) == "已绑定KubeSinozo账号 alice，之后按这个账号的权限使用机器人。"
     sql, args = store.executes[-1]
     assert "username=$2,bound_by=$2,bound_at=now()" in sql and args == ("wx-bob", "alice")
     # 换账号时原来的集群不沿用,被拦下的提问作废
@@ -1971,7 +1971,7 @@ async def test_too_many_wrong_codes_pause_binding():
     assert await integration._bind_by_code("wx-bob", "042137") == "绑定码输错次数太多，请 10 分钟后再试。"
     assert "042137" in store.codes
     store.recent = False   # 过了 10 分钟
-    assert (await integration._bind_by_code("wx-bob", "042137")).startswith("已绑定花折账号 alice")
+    assert (await integration._bind_by_code("wx-bob", "042137")).startswith("已绑定KubeSinozo账号 alice")
 
 
 @pytest.mark.asyncio
@@ -1979,7 +1979,7 @@ async def test_binding_refuses_accounts_that_cannot_log_in():
     store = BindStore(codes={"042137": "ghost"})
     master = AsyncMock(side_effect=AIError("KubeDoor 接口返回 HTTP 403", 403, "upstream_error"))
     integration, _ = make_integration(store=store, master=master)
-    assert await integration._bind_by_code("wx-bob", "042137") == "花折账号 ghost 不存在、已停用或不可用，不能绑定。"
+    assert await integration._bind_by_code("wx-bob", "042137") == "KubeSinozo账号 ghost 不存在、已停用或不可用，不能绑定。"
     assert not any("bound_by=$2" in sql for sql, _ in store.executes)
 
 
@@ -2044,7 +2044,7 @@ async def test_admin_remark_helps_to_recognise_members():
 PLANNED_APPROVAL = {
     "name": "scale_deployment", "env": "prod", "arguments": {"namespace": "demo", "deployment": "app", "replicas": 5},
     "preview": {"plan": {
-        "control": {"controlled": True, "blocked": False, "message": "受花折资源管控：准入控制会改写副本数"},
+        "control": {"controlled": True, "blocked": False, "message": "受KubeSinozo资源管控：准入控制会改写副本数"},
         "steps": [{"kind": "master", "name": "写入管控副本数"}, {"kind": "master", "name": "扩缩容"}],
         "changes": [{"scope": "在线", "label": "副本数", "current": "2", "target": "5"},
                     {"scope": "管控表", "label": "管控副本数（指定 Pod）", "current": "-1（按 AI 推荐 / 当日 Pod）", "target": "5"}],
@@ -2055,10 +2055,10 @@ PLANNED_APPROVAL = {
 def test_approval_text_shows_control_steps_changes_and_effects_above_the_card():
     text = _approval_text(PLANNED_APPROVAL)
     assert text.startswith("**待审批：扩缩容**（集群 prod）") and "目标：demo/app" in text
-    assert "管控：受花折资源管控" in text and "1. 写入管控副本数\n2. 扩缩容" in text
+    assert "管控：受KubeSinozo资源管控" in text and "1. 写入管控副本数\n2. 扩缩容" in text
     assert "- 在线 副本数：2 → 5" in text and "- ⚠️ 之前临时扩过的副本会恢复" in text
     summary = _approval_summary(PLANNED_APPROVAL)
-    assert summary.startswith("demo/app · 受花折资源管控 · 副本数 2→5") and len(summary) <= 140
+    assert summary.startswith("demo/app · 受KubeSinozo资源管控 · 副本数 2→5") and len(summary) <= 140
 
 
 def test_approval_without_a_plan_shows_the_command_or_diff():

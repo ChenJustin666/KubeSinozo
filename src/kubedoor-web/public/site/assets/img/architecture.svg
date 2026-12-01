@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 940" width="1600" height="940" role="img" aria-labelledby="kd-arch-title kd-arch-desc">
-<title id="kd-arch-title">花折 · KubeDoor 2.x 架构图</title>
+<title id="kd-arch-title">KubeSinozo 2.x 架构图</title>
 <desc id="kd-arch-desc">控制端（namespace kubedoor，一条命令 sh install.sh 后用网页向导安装）包含 kubedoor-web、kubedoor-master、kubedoor-ai、kubedoor-collect 和固定安装的 Grafana；vmalert、Alertmanager、kubedoor-alarm 组成告警组件，由一个开关一起安装或都不装；VictoriaMetrics 时序库（单机版或集群版，可用已有的，必需）与唯一数据库 PostgreSQL 18 都独立部署在 K8S 之外；每个业务集群在控制台网页安装 kubedoor-agent 与可选的 vmagent、kube-state-metrics、node-exporter，agent 以 WebSocket 主动连接控制端，vmagent 直接 remote write 到时序库，不经过 KubeDoor；K8S 事件告警、运维操作通知与管控表通知由 master 按集群选群发送到 IM，指标告警由 kubedoor-alarm 按集群向 master 取通道后发送；kubedoor-ai 调用用户配置的 OpenAI 兼容模型，并以 MCP 对外开放；master 可调用用户自建的代码 / 运行配置接口；登录、权限与审批由 master 统一管理（本地账号 / LDAP，按集群授权）。</desc>
 
 <defs>
@@ -68,7 +68,7 @@
 <rect x="0.75" y="0.75" width="1598.5" height="938.5" rx="27.5" fill="none" stroke="#1e293b" stroke-width="1.5"/>
 <g id="header">
 <g transform="translate(40,26)"><path d="M22 0 L41 11 L41 33 L22 44 L3 33 L3 11 Z" fill="none" stroke="url(#aigrad)" stroke-width="2.2"/><g fill="url(#aigrad)" fill-opacity="0.9"><circle cx="22" cy="15" r="5"/><circle cx="30.5" cy="21" r="5"/><circle cx="27.5" cy="31" r="5"/><circle cx="16.5" cy="31" r="5"/><circle cx="13.5" cy="21" r="5"/></g><circle cx="22" cy="23" r="3.2" fill="#070b18"/></g>
-<text x="96" y="54" font-size="28" class="title"><tspan fill="#f8fafc" font-weight="800">花折 · </tspan><tspan fill="url(#titlegrad)" font-weight="800">KubeDoor</tspan><tspan fill="#f8fafc" font-weight="800"> 2.x 架构总览</tspan></text>
+<text x="96" y="54" font-size="28" class="title"><tspan fill="#f8fafc" font-weight="800">KubeSinozo · </tspan><tspan fill="url(#titlegrad)" font-weight="800">KubeDoor</tspan><tspan fill="#f8fafc" font-weight="800"> 2.x 架构总览</tspan></text>
 <text x="96" y="82" font-size="14" fill="#8ea0bf" class="subtitle">AI 驱动的多 K8S 集群智能管控平台 —— 一条命令 + 网页向导装好控制端，统一纳管 N 个业务集群，内置可审批、可审计的 AI 运维助手与标准 MCP</text>
 <text x="1560" y="50" font-size="15" fill="#94a3b8" text-anchor="end" class="slogan">花开堪折直须折，莫待无花空折枝</text>
 <text x="1560" y="78" font-size="13" fill="#64748b" text-anchor="end" class="repo mono">github.com/CassInfra/KubeDoor</text>

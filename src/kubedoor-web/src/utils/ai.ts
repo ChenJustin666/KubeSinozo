@@ -237,7 +237,7 @@ export function extractAnalysisPrompt(markdown: string): string {
 export function aiRoleLabel(role: string, shared = false) {
   if (role === "user") return { icon: "🧑", name: shared ? "提问人" : "你" };
   if (role === "system") return { icon: "⚙️", name: "系统" };
-  return { icon: "🤖", name: "花折 AI" };
+  return { icon: "🤖", name: "KubeSinozo AI" };
 }
 
 /** 分享页末尾的进行中提示：这一轮的回答要等它结束才写进消息 */
@@ -495,8 +495,8 @@ export function controlBadge(
   if (plan.blocked)
     return { label: "未登记管控，修改会被拒绝", type: "danger" as const };
   return plan.controlled
-    ? { label: "受花折资源管控", type: "warning" as const }
-    : { label: "不受花折资源管控", type: "info" as const };
+    ? { label: "受KubeSinozo资源管控", type: "warning" as const }
+    : { label: "不受KubeSinozo资源管控", type: "info" as const };
 }
 
 export interface AIVerification {

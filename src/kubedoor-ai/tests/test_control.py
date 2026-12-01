@@ -1,4 +1,4 @@
-"""花折资源管控（准入控制）感知：执行计划、直接修改拦截、执行后回读（control.py + gateway）。"""
+"""KubeSinozo资源管控（准入控制）感知：执行计划、直接修改拦截、执行后回读（control.py + gateway）。"""
 import copy
 import json
 

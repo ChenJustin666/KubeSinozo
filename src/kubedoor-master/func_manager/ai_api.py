@@ -355,7 +355,7 @@ def register_routes(app, clients, utils):
                                   "start": params.get("start"), "end": params.get("end"), "truncated": False})
 
     async def deployment_control(request):
-        # AI 改副本数、资源、JVM 前先问这里:受花折资源管控时只能经管控表生效,直接改会被准入控制改回
+        # AI 改副本数、资源、JVM 前先问这里:受KubeSinozo资源管控时只能经管控表生效,直接改会被准入控制改回
         principal = authorize(request)
         env = request.query.get("env", "")
         namespace, deployment = request.query.get("namespace", ""), request.query.get("deployment", "")

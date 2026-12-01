@@ -109,7 +109,7 @@ onMounted(load);
     <div class="page-heading">
       <div>
         <p>
-          把花折 AI 的会话发布成脱敏的静态快照到 Cloudflare
+          把KubeSinozo AI 的会话发布成脱敏的静态快照到 Cloudflare
           Workers。公网链接不需要登录
           KubeSinozo；内容是发布时的快照，之后的新消息不会同步。
         </p>

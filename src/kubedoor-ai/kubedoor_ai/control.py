@@ -1,4 +1,4 @@
-"""花折资源管控（准入控制）感知的 Deployment 修改。
+"""KubeSinozo资源管控（准入控制）感知的 Deployment 修改。
 
 受管控的 Deployment，准入 webhook 会把副本数、第一个容器的 requests/limits、JVM 参数改写成管控表的值：
 直接改 K8S 不生效（K8S 还照样返回成功）；不受管控时改管控表也不生效。网关按 master 返回的管控状态
@@ -152,7 +152,7 @@ def _reject_blocked(control, action):
 
 def _direct_only(args, what):
     if not args.get("apply_now", True):
-        raise AIError(f"该 Deployment 不受花折资源管控，{what}只能直接修改 Deployment（会触发滚动更新），没有可以先保存的地方；"
+        raise AIError(f"该 Deployment 不受KubeSinozo资源管控，{what}只能直接修改 Deployment（会触发滚动更新），没有可以先保存的地方；"
                       "去掉 apply_now=false 再提交", 409, "control_apply_now")
 
 
@@ -215,7 +215,7 @@ def _scheduled_scale(plan, args, env, control, live):
         plan["effects"].append(f"{control['message']}：到点把副本数改为 {replicas}")
         return
     if args.get("mode") == "persistent":
-        raise AIError("受花折资源管控时，定时 / 周期扩缩容到点只能临时扩缩（写不了管控表）：去掉 mode 或传 mode=temporary；"
+        raise AIError("受KubeSinozo资源管控时，定时 / 周期扩缩容到点只能临时扩缩（写不了管控表）：去掉 mode 或传 mode=temporary；"
                       "要长期修改副本数，用 scale_deployment（mode=persistent）或 resource_pod_count", 409, "control_mode")
     plan["effects"] += [f"到点临时扩缩到 {replicas} 个副本，不改管控配置",
                         f"之后下次发布或重启时，准入控制会把副本数恢复为管控值 {control['effective']['replicas']}"]
@@ -265,7 +265,7 @@ def _resources(plan, args, env, control, live):
     if control["controlled"]:
         requests = [LABELS[field] for field in wanted if field.startswith("request_")]
         if requests:
-            raise AIError(f"受花折资源管控时，requests 由每日高峰期采集自动计算（P95），不能手动修改（{'、'.join(requests)}）；"
+            raise AIError(f"受KubeSinozo资源管控时，requests 由每日高峰期采集自动计算（P95），不能手动修改（{'、'.join(requests)}）；"
                           "只能调整 limits（limit_cpu_m、limit_mem_mb）", 409, "control_requests")
         table = control["control"]
         plan["steps"].append(_master_step("写入管控 limits", *_EDIT, {"env": env}, {
@@ -365,7 +365,7 @@ def _control_add(plan, args, env, control, live):
     plan["changes"] += [_change(field, None, args[field], scope="管控表")
                         for field in ("pod_count_manual", *RESOURCE_FIELDS, *JVM_FIELDS) if field in args]
     if control["state"] in ("unregistered", "unregistered_blocked"):
-        plan["effects"].append("登记后该服务受花折资源管控：之后的创建、发布、重启、扩缩容都按这些值改写；"
+        plan["effects"].append("登记后该服务受KubeSinozo资源管控：之后的创建、发布、重启、扩缩容都按这些值改写；"
                                "现在的 Pod 不变，下次发布或重启时生效")
     else:
         plan["warnings"].append(f"{control['message']}：登记后暂不生效，开启准入控制并把命名空间纳入管控后才会应用")
@@ -690,5 +690,5 @@ def deployment_edits(source, operation, args, default_namespace="default"):
 def rejection(edit, fields, control, operation):
     target = f"{edit['namespace']}/{edit['name']}" if edit.get("name") else f"命名空间 {edit['namespace']} 里按标签或 --all 选中的 Deployment"
     what = "、".join(EDIT_LABELS[field] for field in ("replicas", "resources", "jvm") if field in fields)
-    return AIError(f"{target} 受花折资源管控（{control['message']}）。用 {operation} 直接修改{what}会被准入控制改回管控值，已拒绝。"
+    return AIError(f"{target} 受KubeSinozo资源管控（{control['message']}）。用 {operation} 直接修改{what}会被准入控制改回管控值，已拒绝。"
                    f"请改用：{ALTERNATIVES}", 409, "control_direct_edit")

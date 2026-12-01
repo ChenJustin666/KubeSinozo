@@ -1027,7 +1027,7 @@ async def test_import_takes_domains_from_rule_with_same_target(env):
 @pytest.mark.asyncio
 async def test_bind_clusters_that_already_have_the_vs(env):
     """新集群加入组后,集群里已有、组标准还没部署到的 VS 显示「未纳入」:批量纳入后 hosts 和规则里的域名取各自的现状,
-    现状记为「上次下发」,规则一样的一致、不一样的待下发;集群里没有的、已经纳入的、被忽略的不能纳入。只改花折里的数据。"""
+    现状记为「上次下发」,规则一样的一致、不一样的待下发;集群里没有的、已经纳入的、被忽略的不能纳入。只改KubeSinozo里的数据。"""
     client, agent, audits = env
     group_id = await setup_group(client, agent)
     for k8s_name in ('beta-k', 'prod-a'):  # 只按域名转发,各集群只差域名

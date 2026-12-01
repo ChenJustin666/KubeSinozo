@@ -303,7 +303,7 @@ def replicas_only(payload, replicas=5):
 
 
 def scale_temp(minutes_ago):
-    """花折临时扩缩容写的标记:时间@原副本数-->目标副本数"""
+    """KubeSinozo临时扩缩容写的标记:时间@原副本数-->目标副本数"""
     return f"{(datetime.now() - timedelta(minutes=minutes_ago)).strftime('%Y-%m-%d %H:%M:%S')}@2-->5"
 
 

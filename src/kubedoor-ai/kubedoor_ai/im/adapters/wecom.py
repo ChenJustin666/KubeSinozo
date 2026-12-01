@@ -317,7 +317,7 @@ class WeComAdapter:
             card: dict[str, Any] = {
                 "card_type": "button_interaction",
                 "main_title": {
-                    "title": "花折 AI 助手",
+                    "title": "KubeSinozo AI 助手",
                     "desc": f"默认集群：{default_env}" if default_env else "新对话要先选集群",
                 },
                 "sub_title_text": (

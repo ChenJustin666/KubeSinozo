@@ -511,7 +511,7 @@ def test_reasoning_falls_back_to_call_order_for_action_ids():
 def test_session_json_has_stable_schema_and_field_order():
     text = build_session_json(
         session(), reasoning_messages(), runs(),
-        prompt_snapshot={"system_prompt": "你是花折",
+        prompt_snapshot={"system_prompt": "你是KubeSinozo",
                          "tool_catalog": [{"name": "security_groups"}],
                          "skills": {"kubedoor-k8s": "---\nname: x"}},
         lints=[{"id": "subset_query", "severity": "P1", "message": "重复查询"}],
@@ -542,7 +542,7 @@ def test_session_json_has_stable_schema_and_field_order():
         "id", "operation", "arguments", "source", "status", "result", "error"]
     assert list(payload["prompt"]) == ["hash", "system_prompt", "tool_catalog", "skills"]
     assert payload["prompt"]["hash"] == "hash-1"
-    assert payload["prompt"]["system_prompt"] == "你是花折"
+    assert payload["prompt"]["system_prompt"] == "你是KubeSinozo"
     assert payload["lints"] == [{"id": "subset_query", "severity": "P1", "message": "重复查询"}]
     # indent=2 + ensure_ascii=False：中文原样输出
     assert text.startswith('{\n  "schema_version": 1,\n  "kind": "kubedoor-ai-session-export",')

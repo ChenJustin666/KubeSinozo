@@ -76,7 +76,7 @@ class AdmisService:
 
         annotations = obj.get('metadata', {}).get('annotations', {})
         scale_temp = annotations.get('scale.temp')
-        # 只认这次请求新写入的标记(花折的临时扩缩容每次都写入当前时间):对象上原有的标记哪怕还在 5 分钟内,
+        # 只认这次请求新写入的标记(KubeSinozo的临时扩缩容每次都写入当前时间):对象上原有的标记哪怕还在 5 分钟内,
         # 也不能顺带放行别人直接改的副本数
         old_annotations = ((old_object or {}).get('metadata') or {}).get('annotations') or {}
         if scale_temp and scale_temp != old_annotations.get('scale.temp'):

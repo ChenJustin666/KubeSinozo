@@ -17,7 +17,7 @@ import {
 defineOptions({ name: "IstioBindDialog" });
 
 /** 纳入:所选 VS 在这些集群里「未纳入」的(集群里有同名 VS、组标准还没部署到该集群),组标准部署到该集群,
- *  hosts 和规则里的域名取各自的现状;只改花折里的数据,不动集群 */
+ *  hosts 和规则里的域名取各自的现状;只改KubeSinozo里的数据,不动集群 */
 const props = defineProps<{
   groupId: number;
   rows: MatrixRow[];
@@ -166,7 +166,7 @@ async function submit() {
       :closable="false"
       show-icon
       class="mb-3"
-      title="这些 VirtualService 已有组标准,集群里也有同名的,只是组标准还没部署到该集群。纳入后规则、默认路由、gateways 用组标准,hosts 和规则里的域名取该集群的现状,集群当前的内容记为「上次下发」。纳入只改花折里的数据,不动集群。"
+      title="这些 VirtualService 已有组标准,集群里也有同名的,只是组标准还没部署到该集群。纳入后规则、默认路由、gateways 用组标准,hosts 和规则里的域名取该集群的现状,集群当前的内容记为「上次下发」。纳入只改KubeSinozo里的数据,不动集群。"
     />
     <div class="summary">
       规则和组标准一致

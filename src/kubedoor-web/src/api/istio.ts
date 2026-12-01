@@ -223,7 +223,7 @@ export interface VSClusterRow extends IstioGroupCluster {
   missing_domains: string[];
   /** 集群现状里对应规则的域名(规则 id → 域名),部署到该集群、补设置域名时做默认值 */
   live_domains: Record<string, DomainLists>;
-  /** 回退用的备份有几份(花折改集群里的这个 VirtualService 之前做的) */
+  /** 回退用的备份有几份(KubeSinozo改集群里的这个 VirtualService 之前做的) */
   backup_count: number;
   /** 最近一次改集群是回退(在最近一次下发之后):谁、什么时候回退的 */
   rolled_back: { by: string; at: string } | null;
@@ -460,7 +460,7 @@ export interface LiveVS {
 /** 备份之后做的操作(备份的是这个操作之前的内容):下发 / 回退 / 删除 */
 export type BackupAction = "apply" | "rollback" | "delete";
 
-/** 花折改集群里的 VirtualService 之前做的备份,回退用 */
+/** KubeSinozo改集群里的 VirtualService 之前做的备份,回退用 */
 export interface VSBackup {
   id: number;
   /** 当时集群里的 spec;那时集群里还没有这个 VirtualService 时为空(回退就是删除) */
@@ -625,7 +625,7 @@ export const importIstio = (groupId: number, items: ImportItem[]) =>
   });
 
 /** 纳入:集群里已有同名 VS、组标准还没部署到的(「未纳入」)部署到该集群,hosts 和规则里的域名取该集群的现状;
- *  集群当时的内容记为「上次下发」,只改花折里的数据 */
+ *  集群当时的内容记为「上次下发」,只改KubeSinozo里的数据 */
 export const bindIstio = (groupId: number, items: ApplyItem[]) =>
   http.request<Result<BindResult[]>>("post", "/api/istio/bind", {
     data: { group_id: groupId, items }

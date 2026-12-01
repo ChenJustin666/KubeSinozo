@@ -520,7 +520,7 @@ export interface WeComUser {
   pending_approvals: number;
 }
 
-/** 当前花折账号绑定的企微成员(右上角用户菜单「绑定企业微信」) */
+/** 当前KubeSinozo账号绑定的企微成员(右上角用户菜单「绑定企业微信」) */
 export interface WeComBinding {
   /** 管理员是否启用了企微机器人 */
   enabled: boolean;

@@ -182,7 +182,7 @@ def tool_catalog() -> list[dict]:
         "events": ([], {"namespace": "string"}, "K8S 事件，空命名空间为全部"),
         "metrics": (["query"], {"query": "MetricsQL/PromQL string", "start": "RFC3339 or UNIX seconds", "end": "RFC3339 or UNIX seconds", "step": "positive seconds"}, "即时查询；start/end 同时传为范围查询；服务器强制集群标签过滤"),
         "ingresses": ([], {"namespace": "string"}, "K8S Ingress 列表摘要（名称、IngressClass、TLS Secret、hosts）；不含 Istio VirtualService，集群用 Istio 时不能靠它判断入口"),
-        "scale_deployment": (["namespace", "deployment", "replicas"], {"namespace": "string", "deployment": "string", "replicas": "nonnegative integer", "mode": "persistent（默认，永久）/temporary（临时）", "scheduler": "boolean optional", "node_scheduler": "string[] optional; requires scheduler=true"}, "Deployment 立即扩缩容。网关按花折资源管控状态执行：受管控时 persistent 同时写入管控副本数（以后每次发布都按它），temporary 只临时扩缩（下次发布或重启恢复管控值）；不受管控时直接改副本数。定时一次用 schedule_deployment_scale，周期执行用 cron_deployment_scale"),
+        "scale_deployment": (["namespace", "deployment", "replicas"], {"namespace": "string", "deployment": "string", "replicas": "nonnegative integer", "mode": "persistent（默认，永久）/temporary（临时）", "scheduler": "boolean optional", "node_scheduler": "string[] optional; requires scheduler=true"}, "Deployment 立即扩缩容。网关按KubeSinozo资源管控状态执行：受管控时 persistent 同时写入管控副本数（以后每次发布都按它），temporary 只临时扩缩（下次发布或重启恢复管控值）；不受管控时直接改副本数。定时一次用 schedule_deployment_scale，周期执行用 cron_deployment_scale"),
         "restart_deployment": (["namespace", "deployment"], {"namespace": "string", "deployment": "string", "scheduler": "boolean optional", "node_scheduler": "string[] optional"}, "立即滚动重启 Deployment；指定日期执行用 schedule_deployment_restart，每日等重复执行用 cron_deployment_restart"),
         "update_deployment_image": (["namespace", "deployment", "image_tag"], {"namespace": "string", "deployment": "string", "image_tag": "string"}, "更新镜像标签，按权限与审批策略执行"),
         "script": (["language", "code"], {"language": "python|bash", "code": "string 1..65536", "files": "map basename:text, <=100 个、合计 <=10MiB", "stdin": "string <=10MiB", "timeout": "seconds 1..600, 默认 120", "output_limit": "bytes 1024..4194304, 默认 262144", "filter": "jq expression <=2048", "save_as": "basename <=128"}, "在 KubeDoor 自己的容器里运行 Python / Bash 脚本：files 写进本次会话的工作区，save_as 落盘原始 stdout，filter 用 jq 裁剪；固定 source=direct，退出码非 0 是结果的一部分"),
@@ -195,7 +195,7 @@ def tool_catalog() -> list[dict]:
         if action_type == "scale":
             required.append("replicas")
             arguments["replicas"] = "nonnegative integer"
-            arguments["mode"] = "可省略；受花折资源管控时到点只能临时扩缩（不写管控表，下次发布恢复管控值），不能传 persistent"
+            arguments["mode"] = "可省略；受KubeSinozo资源管控时到点只能临时扩缩（不写管控表，下次发布恢复管控值），不能传 persistent"
         arguments.update(scheduler="boolean optional", node_scheduler="string[] optional; requires scheduler=true")
         schemas[name] = (required, arguments, f"{'指定日期时间执行一次' if trigger == 'once' else '按 Cron 重复执行'}的 Deployment {'重启' if action_type == 'restart' else '扩缩容'}；复用页面 /api/cron 注册任务，禁止用于 Pod/StatefulSet/DaemonSet，无需另写实现 YAML；创建不等于已执行；按北京时间执行（CronJob spec.timeZone=Asia/Shanghai）")
     result = []
@@ -1016,14 +1016,14 @@ class Gateway:
             except Exception as exc:
                 LOGGER.warning("清理源码缓存失败: %s", type(exc).__name__)
 
-    # ---- 花折资源管控：按管控状态生成计划、拦截直接修改、执行后回读（规则在 control.py）----
+    # ---- KubeSinozo资源管控：按管控状态生成计划、拦截直接修改、执行后回读（规则在 control.py）----
 
     async def deployment_control(self, ctx, namespace, name):
         try:
             result = await self.master(ctx.identity, "GET", "/api/ai/internal/deployment-control",
                                        {"env": ctx.run["scope"]["env"], "namespace": namespace, "deployment": name})
         except AIError as exc:
-            raise AIError(f"无法确认花折资源管控状态：{exc}", exc.status, "control_unavailable") from None
+            raise AIError(f"无法确认KubeSinozo资源管控状态：{exc}", exc.status, "control_unavailable") from None
         return result["data"]
 
     async def k8s_source(self, ctx):

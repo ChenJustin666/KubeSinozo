@@ -1066,7 +1066,7 @@ def _bind_plan(group: dict, view: GroupView, standard: Optional[dict], k8s_name:
 async def bind_clusters(request):
     """纳入:集群里已有同名 VS、组标准还没部署到该集群的(矩阵里「未纳入」),部署到该集群。hosts 和规则里的域名
     取该集群的现状(同纳管,对不上的规则留空,显示「缺少域名」);集群当时的内容记为「上次下发」,和组标准不同的
-    显示「待下发」。只改花折里的数据,不动集群;逐项返回结果和纳入后的状态。"""
+    显示「待下发」。只改KubeSinozo里的数据,不动集群;逐项返回结果和纳入后的状态。"""
     req = BindRequest(**await _body(request))
     group = await _group(req.group_id)
     await _require_group(request, group)

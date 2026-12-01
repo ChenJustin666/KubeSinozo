@@ -101,7 +101,7 @@ def _strip_visual_fences(content: str) -> str:
 # Deterministic UUID reserved for the bot migrated from legacy kubedoor_ai_wecom_config.
 LEGACY_WECOM_BOT_ID = "00000000-0000-4000-8000-000000000001"
 UNBOUND_HINT = (
-    "当前 IM 成员尚未绑定花折账号。请登录花折 Web，在右上角用户菜单「绑定 IM 账号」获取绑定码，"
+    "当前 IM 成员尚未绑定KubeSinozo账号。请登录KubeSinozo Web，在右上角用户菜单「绑定 IM 账号」获取绑定码，"
     "再把「绑定 绑定码」发给我；也可以发送「我是 你的名字」后请管理员绑定。"
 )
 HELP_TEXT = (
@@ -109,7 +109,7 @@ HELP_TEXT = (
     "- 集群 / 帮助：查看可访问集群与帮助\n"
     "- 切换集群 <序号|名称|别名>：切换当前对话集群\n"
     "- 新对话 / 继续上次：开启新对话或回到上一个对话\n"
-    "- 绑定 <6位绑定码>：绑定你的花折账号\n"
+    "- 绑定 <6位绑定码>：绑定你的KubeSinozo账号\n"
     "- 我是 <名字>：登记名字以便管理员识别绑定\n"
     "- 批准 / 拒绝：审批当前待确认的高危操作"
 )
@@ -216,7 +216,7 @@ class IMBotEngine:
                 raw = await self.service.gateway.master(hint, "GET", "/api/ai/internal/identity")
         except AIError as exc:
             if exc.status == 403:
-                raise AIError(f"花折账号 {username} 不存在、已停用或不是 Web 账号", 403, "identity_invalid") from None
+                raise AIError(f"KubeSinozo账号 {username} 不存在、已停用或不是 Web 账号", 403, "identity_invalid") from None
             raise
         permission = raw.get("permission")
         clusters = raw.get("clusters")
@@ -226,7 +226,7 @@ class IMBotEngine:
             or not isinstance(clusters, dict)
             or any(not isinstance(k, str) or v not in CLUSTER_PERMISSIONS for k, v in clusters.items())
         ):
-            raise AIError("花折用户身份无效", 403, "identity_invalid")
+            raise AIError("KubeSinozo用户身份无效", 403, "identity_invalid")
         return Identity(username, permission, MappingProxyType({} if permission == "admin" else clusters))
 
     def _unbound_setting(self) -> dict[str, str | None]:
@@ -240,7 +240,7 @@ class IMBotEngine:
             try:
                 return await self._identity(mapped["username"]), mapped.get("default_env"), None
             except AIError:
-                return None, None, "绑定的花折账号不存在、已停用或不可用，请联系管理员。"
+                return None, None, "绑定的KubeSinozo账号不存在、已停用或不可用，请联系管理员。"
         setting = self._unbound_setting()
         if not setting["unbound_username"]:
             return None, None, UNBOUND_HINT
@@ -249,7 +249,7 @@ class IMBotEngine:
         except AIError:
             identity = None
         if identity is None or identity.permission in ("admin", "cluster_admin"):
-            return None, None, "未绑定成员的默认权限当前不可用，请联系管理员绑定花折账号。"
+            return None, None, "未绑定成员的默认权限当前不可用，请联系管理员绑定KubeSinozo账号。"
         return identity, setting["unbound_default_env"], None
 
     def _default_env(self, mapped: dict[str, Any]) -> str | None:
@@ -299,7 +299,7 @@ class IMBotEngine:
         except Exception as exc:
             LOGGER.warning("IM 消息处理失败 [%s]: %s: %s", self.bot.platform, type(exc).__name__, _brief(str(exc))[:160])
             with suppress(Exception):
-                await reply.finish("处理失败，请检查花折 AI 服务状态后重试。")
+                await reply.finish("处理失败，请检查KubeSinozo AI 服务状态后重试。")
                 finished = True
         finally:
             if not finished and hasattr(reply, "close"):
@@ -322,7 +322,7 @@ class IMBotEngine:
         mapped = await self._mapped_user(userid)
         username = mapped.get("username") or self.bot.unbound_username
         if not username:
-            return {"kind": "text", "text": "你好，我是花折 AI 助手。" + UNBOUND_HINT}
+            return {"kind": "text", "text": "你好，我是KubeSinozo AI 助手。" + UNBOUND_HINT}
         default_env = mapped.get("default_env") if mapped.get("username") else self.bot.unbound_default_env
         last = await self._own_session(self.service.store, mapped.get("session_id"), userid, Identity(username, "none"))
         last = last if last and last["rounds"] else None
@@ -366,7 +366,7 @@ class IMBotEngine:
 
         clusters = await self._member_clusters(identity)
         if not clusters:
-            await reply.finish("当前花折账号没有任何 K8S 集群访问权限。")
+            await reply.finish("当前KubeSinozo账号没有任何 K8S 集群访问权限。")
             return
         if command in MENU_COMMANDS:
             notice, current = await self._settled_cluster(userid, identity, mapped, default_env, clusters)
@@ -522,7 +522,7 @@ class IMBotEngine:
                 return
             clusters = await self._member_clusters(identity)
             if not clusters:
-                await reply.finish("当前花折账号没有任何 K8S 集群访问权限。")
+                await reply.finish("当前KubeSinozo账号没有任何 K8S 集群访问权限。")
                 return
             await self._ask(reply, userid, mapped, identity, default_env, clusters, escape_turn_context(text))
         except Exception as exc:
@@ -1297,7 +1297,7 @@ class IMBotEngine:
         except Exception as exc:
             LOGGER.warning("IM 审批处理失败 [%s]: %s", self.bot.platform, type(exc).__name__)
             await self._safe_update_card(approval["card_ref"], "failed", "审批处理失败", raw_context)
-            await reply.finish("审批处理失败，请在花折 AI 会话中核验当前状态。")
+            await reply.finish("审批处理失败，请在KubeSinozo AI 会话中核验当前状态。")
             return
 
         await self._safe_update_card(approval["card_ref"], "done", f"已处理（集群：{env}）", raw_context)
@@ -1343,12 +1343,12 @@ class IMBotEngine:
                     userid,
                     BIND_CODE_MINUTES,
                 )
-                return "绑定码不对或已过期，请在花折 Web 右上角用户菜单「绑定 IM 账号」重新生成。"
+                return "绑定码不对或已过期，请在KubeSinozo Web 右上角用户菜单「绑定 IM 账号」重新生成。"
         username = row["username"]
         try:
             await self._identity(username)
         except AIError:
-            return f"花折账号 {username} 不存在、已停用或不可用，不能绑定。"
+            return f"KubeSinozo账号 {username} 不存在、已停用或不可用，不能绑定。"
         await store.execute(
             "UPDATE kubedoor_ai_im_users SET default_env=CASE WHEN username IS NOT DISTINCT FROM $3 THEN default_env END,"
             "current_env=CASE WHEN username IS NOT DISTINCT FROM $3 THEN current_env END,username=$3,bound_by=$3,bound_at=now(),"
@@ -1358,7 +1358,7 @@ class IMBotEngine:
             userid,
             username,
         )
-        return f"已绑定花折账号 {username}，之后按这个账号的权限使用机器人。"
+        return f"已绑定KubeSinozo账号 {username}，之后按这个账号的权限使用机器人。"
 
     async def _save_self_name(self, userid: str, name: str) -> str:
         await self.service.store.execute(
@@ -1367,7 +1367,7 @@ class IMBotEngine:
             userid,
             name,
         )
-        return f"已记下你的名字「{name}」，管理员在花折里能看到，方便为你绑定账号（只用来辨认，不影响权限）。"
+        return f"已记下你的名字「{name}」，管理员在KubeSinozo里能看到，方便为你绑定账号（只用来辨认，不影响权限）。"
 
 
 async def purge_dead_im_checkpoints(service: Any, days: int, limit: int = PURGE_BATCH) -> int:

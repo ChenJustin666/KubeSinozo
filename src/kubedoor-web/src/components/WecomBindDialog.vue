@@ -17,7 +17,7 @@ defineOptions({
 });
 
 /**
- * 右上角用户菜单「绑定 IM 账号」：为自己的花折账号生成 6 位绑定码，
+ * 右上角用户菜单「绑定 IM 账号」：为自己的KubeSinozo账号生成 6 位绑定码，
  * 成员在企业微信或飞书/Lark 里把「绑定 123456」发给机器人后，这里轮询到新绑定就提示成功。
  */
 const PLATFORM_LABELS: Record<IMPlatform, string> = {
@@ -202,7 +202,7 @@ function copy() {
 async function unbind(botId: string, userid: string) {
   try {
     await ElMessageBox.confirm(
-      "解除后，该 IM 成员不再按你的花折账号使用机器人。",
+      "解除后，该 IM 成员不再按你的KubeSinozo账号使用机器人。",
       "解除绑定",
       { type: "warning", confirmButtonText: "解除" }
     );
@@ -258,8 +258,8 @@ onBeforeUnmount(() => {
         />
         <template v-else>
           <p class="tip">
-            把{{ supportedPlatformText }}里的花折 AI
-            机器人绑定到你的花折账号，之后在 IM
+            把{{ supportedPlatformText }}里的KubeSinozo AI
+            机器人绑定到你的KubeSinozo账号，之后在 IM
             里按你的权限查询和操作集群（修改照常需要你审批）。
           </p>
           <el-alert

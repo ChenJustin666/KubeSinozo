@@ -32,7 +32,7 @@ RESUME_COMMANDS = {"继续上次", "继续上次对话", "回到上次", "/resum
 # 有等待的审批时直接回复这些词就是批准 / 拒绝(审批卡片发不出来时也能审批);没有时照常当提问
 APPROVAL_WORDS = {"批准": "approve", "同意": "approve", "approve": "approve",
                   "拒绝": "reject", "驳回": "reject", "reject": "reject"}
-# 自助绑定:花折用户在 Web 右上角用户菜单为自己的账号生成 6 位绑定码,成员在企微里发「绑定 123456」
+# 自助绑定:KubeSinozo用户在 Web 右上角用户菜单为自己的账号生成 6 位绑定码,成员在企微里发「绑定 123456」
 # (匹配前做 NFKC,手机输入法打出的全角数字、冒号也认)
 BIND_COMMAND = re.compile(r"^/?绑定\s*[:：]?\s*([0-9]{6})$")
 BIND_CODE_MINUTES = 10
@@ -41,7 +41,7 @@ BIND_MAX_TOTAL_FAILURES = 30   # 所有成员加起来输错这么多次也暂�
 # 成员自报名字(企微只给加密的 UserID,帮管理员认出是谁,不作为身份依据)。「我是」后面要有空格或冒号、
 # 名字里不能有空白和标点,免得把「我是不是该扩容」「我是新来的，怎么…」这类提问当成名字
 SELF_NAME_COMMAND = re.compile(r"^/?我是(?:\s*[:：]\s*|\s+)([^\s,，.。!！?？、;；:：]{1,16})$")
-UNBOUND_HINT = ("该企业微信成员尚未绑定花折账号。请登录花折 Web，在右上角用户菜单「绑定企业微信」获取绑定码，"
+UNBOUND_HINT = ("该企业微信成员尚未绑定KubeSinozo账号。请登录KubeSinozo Web，在右上角用户菜单「绑定企业微信」获取绑定码，"
                 "再把「绑定 绑定码」发给我；也可以发送「我是 你的名字」后请管理员绑定。")
 DEFAULT_IDLE_MINUTES = 120
 # 还没选集群而被拦下的提问,成员在这么多分钟内选好集群就接着处理
@@ -325,13 +325,13 @@ class WeComIntegration:
         except AIError as exc:
             # master 不认这个用户名(不存在、已停用或是 Agent 账号)时回 403,网关只带回了状态码
             if exc.status == 403:
-                raise AIError(f"花折账号 {username} 不存在、已停用或不是 Web 账号", 403, "identity_invalid") from None
+                raise AIError(f"KubeSinozo账号 {username} 不存在、已停用或不是 Web 账号", 403, "identity_invalid") from None
             raise
         permission = raw.get("permission")
         clusters = raw.get("clusters")
         if (raw.get("username") != username or permission not in ROLES or not isinstance(clusters, dict)
                 or any(not isinstance(k, str) or v not in CLUSTER_PERMISSIONS for k, v in clusters.items())):
-            raise AIError("花折用户身份无效", 403, "identity_invalid")
+            raise AIError("KubeSinozo用户身份无效", 403, "identity_invalid")
         # 系统管理员所有集群都是管理员权限,不能单独授权;集群管理员可以按集群单独授权降低
         return Identity(username, permission, MappingProxyType({} if permission == "admin" else clusters))
 
@@ -343,13 +343,13 @@ class WeComIntegration:
         return {"unbound_username": row.get("unbound_username"), "unbound_default_env": row.get("unbound_default_env")}
 
     async def _member_identity(self, mapped):
-        """返回 (身份, 默认集群, 不能使用时回给成员的提示)。绑定了的成员用绑定的花折账号和他的默认集群,
+        """返回 (身份, 默认集群, 不能使用时回给成员的提示)。绑定了的成员用绑定的KubeSinozo账号和他的默认集群,
         未绑定的用默认权限账号和默认集群;权限都由 master 按账号实时计算。"""
         if mapped.get("username"):
             try:
                 return await self._identity(mapped["username"]), mapped.get("default_env"), None
             except AIError:
-                return None, None, "绑定的花折账号不存在、已停用或不可用，请联系管理员。"
+                return None, None, "绑定的KubeSinozo账号不存在、已停用或不可用，请联系管理员。"
         setting = await self.unbound_setting()
         if not setting["unbound_username"]:
             return None, None, UNBOUND_HINT
@@ -359,7 +359,7 @@ class WeComIntegration:
             identity = None
         # 保存时已经不让选系统管理员或集群管理员账号;这里兜底账号之后被改的情况
         if identity is None or identity.permission in ("admin", "cluster_admin"):
-            return None, None, "未绑定成员的默认权限当前不可用，请联系管理员绑定花折账号。"
+            return None, None, "未绑定成员的默认权限当前不可用，请联系管理员绑定KubeSinozo账号。"
         return identity, setting["unbound_default_env"], None
 
     async def _default_env(self, mapped):
@@ -415,7 +415,7 @@ class WeComIntegration:
         body = frame.get("body") or {}
         userid = ((body.get("from") or {}).get("userid"))
         if not isinstance(userid, str) or not userid or body.get("chattype", "single") != "single":
-            await self._reply(frame, "花折 AI 助手首版仅支持单聊。")
+            await self._reply(frame, "KubeSinozo AI 助手首版仅支持单聊。")
             return
         if not await self._claim_message(body, userid, "text"):
             await self._reply(frame, "该消息已在处理中或已经处理。")
@@ -433,7 +433,7 @@ class WeComIntegration:
             # 只记冒号前的概要(asyncpg 是「invalid input for query argument $8」这类,参数值在冒号后面)
             LOGGER.warning("企业微信消息处理失败: %s: %s", type(exc).__name__, _brief(str(exc))[:160])
             with suppress(Exception):   # 流式消息可能已经结束
-                await reply.finish("处理失败，请检查花折 AI 服务状态后重试。")
+                await reply.finish("处理失败，请检查KubeSinozo AI 服务状态后重试。")
 
     async def _dispatch_text(self, reply, userid, mapped, text):
         command = text.lower()
@@ -458,7 +458,7 @@ class WeComIntegration:
             return
         clusters = await self._member_clusters(identity)
         if not clusters:
-            await reply.finish("当前花折账号没有任何 K8S 集群访问权限。")
+            await reply.finish("当前KubeSinozo账号没有任何 K8S 集群访问权限。")
             return
         if command in MENU_COMMANDS:
             notice, current = await self._settled_cluster(userid, identity, mapped, default_env, clusters)
@@ -574,7 +574,7 @@ class WeComIntegration:
                 return
             clusters = await self._member_clusters(identity)
             if not clusters:
-                await reply.finish("当前花折账号没有任何 K8S 集群访问权限。")
+                await reply.finish("当前KubeSinozo账号没有任何 K8S 集群访问权限。")
                 return
             await self._ask(reply, userid, mapped, identity, default_env, clusters, text)
         except Exception as exc:
@@ -595,7 +595,7 @@ class WeComIntegration:
 
     @staticmethod
     async def _own_session(tx, session_id, userid, identity, idle=0):
-        """属于这个企微成员和花折账号的对话,带最后活跃时间、是否已空闲超时和轮数;
+        """属于这个企微成员和KubeSinozo账号的对话,带最后活跃时间、是否已空闲超时和轮数;
         成员改绑或默认权限账号变了之后,原来的对话不再有效"""
         if not session_id:
             return None
@@ -691,7 +691,7 @@ class WeComIntegration:
             LOGGER.warning("企微停止任务失败: %s", type(exc).__name__)
 
     async def _switch_identity(self, mapped):
-        """切换对话只用本地记着的花折账号名,不调 master:切换不授予任何权限,下一次提问照常完整校验。
+        """切换对话只用本地记着的KubeSinozo账号名,不调 master:切换不授予任何权限,下一次提问照常完整校验。
         返回 (只有账号名的身份, 不能使用时回给成员的提示)"""
         username = mapped.get("username") or (await self.unbound_setting())["unbound_username"]
         if not username:
@@ -721,7 +721,7 @@ class WeComIntegration:
                                      text + "请选择这个对话要操作的集群。\n\n" + _cluster_menu(clusters, None))
 
     async def _resume_previous_session(self, userid, identity):
-        """「继续上次」:和上一个对话互换;上一个对话必须属于同一个花折账号"""
+        """「继续上次」:和上一个对话互换;上一个对话必须属于同一个KubeSinozo账号"""
         async with self.service.store.transaction() as tx:
             member, _, _ = await self._session_state(tx, userid, identity)
             previous = await self._own_session(tx, member.get("previous_session_id"), userid, identity)
@@ -918,7 +918,7 @@ class WeComIntegration:
         setting = await self.unbound_setting()
         username = mapped.get("username") or setting["unbound_username"]
         if not username:
-            return {"msgtype": "text", "text": {"content": "你好，我是花折 AI 助手。" + UNBOUND_HINT}}
+            return {"msgtype": "text", "text": {"content": "你好，我是KubeSinozo AI 助手。" + UNBOUND_HINT}}
         default_env = mapped.get("default_env") if mapped.get("username") else setting["unbound_default_env"]
         last = await self._own_session(self.service.store, mapped.get("session_id"), userid, Identity(username, "none"))
         last = last if last and last["rounds"] else None
@@ -926,7 +926,7 @@ class WeComIntegration:
         if last:
             buttons.append({"text": "继续上次对话", "key": "session_resume", "style": 2})
         card = {"card_type": "button_interaction",
-                "main_title": {"title": "花折 AI 助手", "desc": f"默认集群：{default_env}" if default_env else "新对话要先选集群"},
+                "main_title": {"title": "KubeSinozo AI 助手", "desc": f"默认集群：{default_env}" if default_env else "新对话要先选集群"},
                 "sub_title_text": f"上次对话：{_friendly_time(last['updated_at'])}，共 {last['rounds']} 轮" if last else "直接发送问题即可开始对话。",
                 "button_list": buttons,
                 # 「继续上次对话」回到卡片上显示的这个对话,按钮事件从 task_id 取回它
@@ -1100,13 +1100,13 @@ class WeComIntegration:
             return
         except Exception as exc:
             LOGGER.warning("企微审批处理失败: %s", type(exc).__name__)
-            await reply.finish("审批处理失败，请在花折 AI 会话中核验当前状态。")
+            await reply.finish("审批处理失败，请在KubeSinozo AI 会话中核验当前状态。")
             return
         if result.get("status") == "running":
             await self._watch_run(reply, userid, identity, approval["run_id"], approval["resume_after_seq"], env=env)
 
     async def _bind_by_code(self, userid, code):
-        """成员发「绑定 123456」:绑定码是花折用户在 Web 上为自己的账号生成的,对上就绑定到那个账号"""
+        """成员发「绑定 123456」:绑定码是KubeSinozo用户在 Web 上为自己的账号生成的,对上就绑定到那个账号"""
         store = self.service.store
         async with store.transaction() as tx:
             await tx.execute("SELECT pg_advisory_xact_lock(hashtextextended($1, 0))", f"wecom:{userid}")
@@ -1129,25 +1129,25 @@ class WeComIntegration:
                     "UPDATE kubedoor_ai_wecom_users SET bind_failures=CASE WHEN bind_failed_at > now() - make_interval(mins => $2) "
                     "THEN bind_failures+1 ELSE 1 END,bind_failed_at=now() WHERE wecom_userid=$1", userid, BIND_CODE_MINUTES,
                 )
-                return "绑定码不对或已过期，请在花折 Web 右上角用户菜单「绑定企业微信」重新生成。"
+                return "绑定码不对或已过期，请在KubeSinozo Web 右上角用户菜单「绑定企业微信」重新生成。"
         username = row["username"]
         try:
             await self._identity(username)
         except AIError:
-            return f"花折账号 {username} 不存在、已停用或不可用，不能绑定。"
+            return f"KubeSinozo账号 {username} 不存在、已停用或不可用，不能绑定。"
         # 换了账号:原来选的默认集群和当前集群不再沿用,被拦下的提问作废;旧对话属于原来的账号,下次提问自动开新对话
         await store.execute(
             "UPDATE kubedoor_ai_wecom_users SET default_env=CASE WHEN username IS NOT DISTINCT FROM $2 THEN default_env END,"
             "current_env=CASE WHEN username IS NOT DISTINCT FROM $2 THEN current_env END,username=$2,bound_by=$2,bound_at=now(),"
             "pending_text=NULL,pending_at=NULL,bind_failures=0,bind_failed_at=NULL,updated_at=now() WHERE wecom_userid=$1", userid, username,
         )
-        return f"已绑定花折账号 {username}，之后按这个账号的权限使用机器人。"
+        return f"已绑定KubeSinozo账号 {username}，之后按这个账号的权限使用机器人。"
 
     async def _save_self_name(self, userid, name):
         await self.service.store.execute(
             "UPDATE kubedoor_ai_wecom_users SET self_name=$2,updated_at=now() WHERE wecom_userid=$1", userid, name,
         )
-        return f"已记下你的名字「{name}」，管理员在花折里能看到，方便为你绑定账号（只用来辨认，不影响权限）。"
+        return f"已记下你的名字「{name}」，管理员在KubeSinozo里能看到，方便为你绑定账号（只用来辨认，不影响权限）。"
 
     async def admin_config(self):
         # 「有没有保存过密钥」叫 bot_secret_set / api_key_set：has_bot_secret、has_api_key 这种以 _secret、_api_key
@@ -1213,12 +1213,12 @@ class WeComIntegration:
         if not isinstance(userid, str) or not userid.strip() or len(userid) > 256:
             raise AIError("企业微信 UserID 无效")
         if not isinstance(username, str) or not username.strip():
-            raise AIError("请选择花折用户")
+            raise AIError("请选择KubeSinozo用户")
         username = username.strip()
         live = await self._identity(username)
         visible_clusters = (await self.service.bootstrap(live))["clusters"]
         if not visible_clusters:
-            raise AIError("该花折用户没有任何 K8S 访问权限", 403, "permission_denied")
+            raise AIError("该KubeSinozo用户没有任何 K8S 访问权限", 403, "permission_denied")
         env = raw.get("default_env")
         if env is not None and (not isinstance(env, str) or env not in {item["env"] for item in visible_clusters}):
             raise AIError("默认集群不存在或用户无权访问", 403, "permission_denied")
@@ -1242,7 +1242,7 @@ class WeComIntegration:
         """保存未绑定成员的默认权限账号和默认集群(集群为空 = 「无」,成员要先选集群才能提问)"""
         username, env = raw.get("username"), raw.get("default_env")
         if username is not None and not isinstance(username, str):
-            raise AIError("请选择花折账号")
+            raise AIError("请选择KubeSinozo账号")
         if env is not None and not isinstance(env, str):
             raise AIError("默认集群无效")
         username = (username or "").strip() or None
@@ -1253,7 +1253,7 @@ class WeComIntegration:
                 raise AIError("不能用系统管理员或集群管理员账号作为未绑定成员的默认权限")
             visible = {item["env"] for item in (await self.service.bootstrap(live))["clusters"]}
             if not visible:
-                raise AIError("该花折账号没有任何 K8S 集群访问权限", 403, "permission_denied")
+                raise AIError("该KubeSinozo账号没有任何 K8S 集群访问权限", 403, "permission_denied")
             if env is not None and env not in visible:
                 raise AIError("默认集群不存在或该账号无权访问", 403, "permission_denied")
         # 还没保存过机器人配置时先插入一行空配置(不启用),机器人配置照常在「保存配置」里填
@@ -1313,7 +1313,7 @@ class WeComIntegration:
         return {"success": True, "sessions": len(sessions), "stopped": len(runs)}
 
     async def binding(self, identity):
-        """右上角用户菜单「绑定企业微信」:当前花折账号绑定的企微成员,以及机器人是否可用"""
+        """右上角用户菜单「绑定企业微信」:当前KubeSinozo账号绑定的企微成员,以及机器人是否可用"""
         members = await self.service.store.fetch(
             "SELECT wecom_userid,self_name,bound_by,bound_at,last_seen_at FROM kubedoor_ai_wecom_users WHERE username=$1 "
             "ORDER BY bound_at DESC NULLS LAST,last_seen_at DESC", identity.username,
@@ -1323,7 +1323,7 @@ class WeComIntegration:
                 "members": members, "code_minutes": BIND_CODE_MINUTES}
 
     async def create_bind_code(self, identity):
-        """为当前花折账号生成自助绑定码:同时只有一个,BIND_CODE_MINUTES 分钟内有效,用过即删"""
+        """为当前KubeSinozo账号生成自助绑定码:同时只有一个,BIND_CODE_MINUTES 分钟内有效,用过即删"""
         if not (self.config and self.config.get("enabled")):
             raise AIError("管理员还没有启用企业微信机器人", 409, "wecom_disabled")
         store = self.service.store
@@ -1343,7 +1343,7 @@ class WeComIntegration:
         raise AIError("生成绑定码失败，请重试", 503, "bind_code_busy")
 
     async def unbind_self(self, identity, userid):
-        """花折用户解除自己账号绑定的企微成员"""
+        """KubeSinozo用户解除自己账号绑定的企微成员"""
         row = await self.service.store.one(
             f"UPDATE kubedoor_ai_wecom_users SET {UNBIND_COLUMNS},updated_at=now() WHERE wecom_userid=$1 AND username=$2 "
             "RETURNING wecom_userid", userid, identity.username,
@@ -1390,7 +1390,7 @@ def _control_label(plan):
     control = plan.get("control") or {}
     if control.get("blocked"):
         return "未登记管控，修改会被拒绝"
-    return "受花折资源管控" if control.get("controlled") else "不受花折资源管控"
+    return "受KubeSinozo资源管控" if control.get("controlled") else "不受KubeSinozo资源管控"
 
 
 def _approval_detail(event):

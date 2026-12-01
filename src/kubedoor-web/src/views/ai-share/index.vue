@@ -104,7 +104,7 @@ function openConsole() {
   void router.push("/monit/overview");
 }
 
-// 「访问 花折 AI」：回到控制台并直接打开 AI 助手（对话框挂在控制台布局里，先打开再跳过去）
+// 「访问 KubeSinozo AI」：回到控制台并直接打开 AI 助手（对话框挂在控制台布局里，先打开再跳过去）
 const ai = useAIStoreHook();
 function visitAI() {
   void ai.open();
@@ -141,7 +141,7 @@ onBeforeUnmount(() => {
             分享于 {{ time(view.shared_at) }} · 最后更新
             {{ time(view.updated_at) }}
           </p>
-          <p v-else>花折 AI 会话分享</p>
+          <p v-else>KubeSinozo AI 会话分享</p>
         </div>
       </div>
       <div class="share-actions">
@@ -161,7 +161,7 @@ onBeforeUnmount(() => {
             width="18"
             height="18"
           />
-          <span class="visit-label">访问 花折 AI</span>
+          <span class="visit-label">访问 KubeSinozo AI</span>
           <span class="visit-arrow" aria-hidden="true">→</span>
         </button>
       </div>
@@ -318,7 +318,7 @@ onBeforeUnmount(() => {
   }
 }
 
-// 「访问 花折 AI」：和顶栏「AI 助手」按钮同一套渐变，颜色流动、光泽扫过、外圈光晕呼吸，悬停时上浮、箭头前移
+// 「访问 KubeSinozo AI」：和顶栏「AI 助手」按钮同一套渐变，颜色流动、光泽扫过、外圈光晕呼吸，悬停时上浮、箭头前移
 .visit-ai {
   position: relative;
   display: inline-flex;

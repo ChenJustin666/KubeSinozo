@@ -736,7 +736,7 @@ async def test_otp_bind_lockout_and_unbound_admin_rejection():
 
     # Valid OTP succeeds for fresh user
     await engine.handle_message(InboundEvent(bot_id=engine.bot.id, platform="feishu", msgid="ok-1", external_user_id="ou_good", chat_id="", chat_type="single", text="绑定 654321"))
-    assert "已绑定花折账号 alice" in adapter.reply_handles[-1].finished[-1]
+    assert "已绑定KubeSinozo账号 alice" in adapter.reply_handles[-1].finished[-1]
     assert store.users[(engine.bot.id, "ou_good")]["username"] == "alice"
 
     # Unbound admin account must be rejected even if configured

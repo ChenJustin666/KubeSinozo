@@ -397,7 +397,7 @@ class IMBotManager:
                 raw = await self.service.gateway.master(hint, "GET", "/api/ai/internal/identity")
         except AIError as exc:
             if exc.status == 403:
-                raise AIError(f"花折账号 {username} 不存在、已停用或不是 Web 账号", 403, "identity_invalid") from None
+                raise AIError(f"KubeSinozo账号 {username} 不存在、已停用或不是 Web 账号", 403, "identity_invalid") from None
             raise
         permission = raw.get("permission")
         clusters = raw.get("clusters")
@@ -407,12 +407,12 @@ class IMBotManager:
             or not isinstance(clusters, dict)
             or any(not isinstance(k, str) or v not in CLUSTER_PERMISSIONS for k, v in clusters.items())
         ):
-            raise AIError("花折用户身份无效", 403, "identity_invalid")
+            raise AIError("KubeSinozo用户身份无效", 403, "identity_invalid")
         return Identity(username, permission, MappingProxyType({} if permission == "admin" else clusters))
 
     async def _validate_unbound(self, username: Any, env: Any) -> tuple[str | None, str | None]:
         if username is not None and not isinstance(username, str):
-            raise AIError("请选择花折账号")
+            raise AIError("请选择KubeSinozo账号")
         if env is not None and not isinstance(env, str):
             raise AIError("默认集群无效")
         uname = (username or "").strip() or None
@@ -423,7 +423,7 @@ class IMBotManager:
                 raise AIError("不能用系统管理员或集群管理员账号作为未绑定成员的默认权限")
             visible = {item["env"] for item in (await self.service.bootstrap(live))["clusters"]}
             if not visible:
-                raise AIError("该花折账号没有任何 K8S 集群访问权限", 403, "permission_denied")
+                raise AIError("该KubeSinozo账号没有任何 K8S 集群访问权限", 403, "permission_denied")
             if default_env is not None and default_env not in visible:
                 raise AIError("默认集群不存在或该账号无权访问", 403, "permission_denied")
         return uname, default_env
@@ -615,7 +615,7 @@ class IMBotManager:
         if not isinstance(userid, str) or not userid.strip() or len(userid) > 256:
             raise AIError("IM 用户 ID 无效")
         if not isinstance(username, str) or not username.strip():
-            raise AIError("请选择花折用户")
+            raise AIError("请选择KubeSinozo用户")
         bot_row = await self.service.store.one("SELECT id,platform FROM kubedoor_ai_im_bots WHERE id=$1::uuid", bot_id.strip())
         if not bot_row:
             raise AIError("IM 机器人不存在", 404, "not_found")
@@ -623,7 +623,7 @@ class IMBotManager:
         live = await self._identity(username)
         visible_clusters = (await self.service.bootstrap(live))["clusters"]
         if not visible_clusters:
-            raise AIError("该花折用户没有任何 K8S 访问权限", 403, "permission_denied")
+            raise AIError("该KubeSinozo用户没有任何 K8S 访问权限", 403, "permission_denied")
         env = raw.get("default_env")
         if env is not None and (not isinstance(env, str) or env not in {item["env"] for item in visible_clusters}):
             raise AIError("默认集群不存在或用户无权访问", 403, "permission_denied")

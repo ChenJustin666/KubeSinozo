@@ -62,7 +62,7 @@ const resultText = computed(() => {
     ? text(result.content)
     : text(props.tool.result);
 });
-// 副本数、资源、JVM 等修改：网关按花折资源管控状态生成的执行计划和执行后回读
+// 副本数、资源、JVM 等修改：网关按KubeSinozo资源管控状态生成的执行计划和执行后回读
 const plan = computed(() => controlPlan(props.tool.preview));
 const badge = computed(() => (plan.value ? controlBadge(plan.value) : null));
 const diffSteps = computed(() =>

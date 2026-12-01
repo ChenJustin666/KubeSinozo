@@ -538,7 +538,7 @@ async function saveMapping() {
     !mapping.external_user_id.trim() ||
     !mapping.username
   ) {
-    ElMessage.warning("请选择所属机器人、填写外部成员 ID 并选择花折账号。");
+    ElMessage.warning("请选择所属机器人、填写外部成员 ID 并选择KubeSinozo账号。");
     return;
   }
   mappingSaving.value = true;
@@ -564,7 +564,7 @@ async function saveMapping() {
 async function removeMapping(row: IMUser) {
   try {
     await ElMessageBox.confirm(
-      `解除 ${platformLabel(row.platform)} 成员 ${memberName(row) || row.external_user_id} 的花折账号绑定？`,
+      `解除 ${platformLabel(row.platform)} 成员 ${memberName(row) || row.external_user_id} 的KubeSinozo账号绑定？`,
       "解除绑定",
       { type: "warning" }
     );
@@ -826,7 +826,7 @@ onBeforeUnmount(() => {
                     默认集群：{{ row.unbound_default_env || "无（需先选择）" }}
                   </div>
                 </template>
-                <span v-else class="muted-text">需先绑定花折账号</span>
+                <span v-else class="muted-text">需先绑定KubeSinozo账号</span>
               </template>
             </el-table-column>
             <el-table-column label="启用开关" width="100">
@@ -876,7 +876,7 @@ onBeforeUnmount(() => {
               <el-input
                 v-model="userKeyword"
                 clearable
-                placeholder="搜索备注、成员 ID 或花折账号"
+                placeholder="搜索备注、成员 ID 或KubeSinozo账号"
                 style="width: 240px"
               />
             </div>
@@ -919,7 +919,7 @@ onBeforeUnmount(() => {
                 </div>
               </template>
             </el-table-column>
-            <el-table-column label="花折账号" min-width="150">
+            <el-table-column label="KubeSinozo账号" min-width="150">
               <template #default="{ row }">
                 <template v-if="row.username">
                   <span>{{ row.username }}</span>
@@ -1011,12 +1011,12 @@ onBeforeUnmount(() => {
                 成员：{{ memberName(mappingMember) }}
               </div>
             </el-form-item>
-            <el-form-item label="花折账号" required>
+            <el-form-item label="KubeSinozo账号" required>
               <el-select
                 v-model="mapping.username"
                 filterable
                 clearable
-                placeholder="选择已启用的花折账号"
+                placeholder="选择已启用的KubeSinozo账号"
                 @change="mapping.default_env = NO_CLUSTER"
               >
                 <el-option

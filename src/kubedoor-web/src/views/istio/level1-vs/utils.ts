@@ -62,7 +62,7 @@ export const STATUS_META: Record<
   diff: {
     label: "不一致",
     type: "danger",
-    desc: "集群里不是花折上次下发的内容:有人直接改过集群、回退过,或纳管后从未下发且不同"
+    desc: "集群里不是KubeSinozo上次下发的内容:有人直接改过集群、回退过,或纳管后从未下发且不同"
   },
   missing: {
     label: "集群中没有",

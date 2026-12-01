@@ -418,7 +418,7 @@ async function resetFrom(row: MatrixRow, k8s: string) {
 async function unbind(row: MatrixRow, k8s: string) {
   if (row.vs_id === null) return;
   await ElMessageBox.confirm(
-    `${row.name} 不再部署到 ${k8s}?只删除花折里的部署关系和该集群的 hosts,集群里的 VirtualService 不受影响(如需删除请到集群处理)。`,
+    `${row.name} 不再部署到 ${k8s}?只删除KubeSinozo里的部署关系和该集群的 hosts,集群里的 VirtualService 不受影响(如需删除请到集群处理)。`,
     "不再部署到该集群",
     { type: "warning" }
   );
@@ -482,7 +482,7 @@ async function deleteLive(row: MatrixRow, k8s: string) {
       ? vnode(
           "p",
           null,
-          "本组标准部署到了该集群:同时不再部署(删除花折里该集群的 hosts 和域名),组标准和其他集群不受影响。"
+          "本组标准部署到了该集群:同时不再部署(删除KubeSinozo里该集群的 hosts 和域名),组标准和其他集群不受影响。"
         )
       : null,
     row.conflicts.length

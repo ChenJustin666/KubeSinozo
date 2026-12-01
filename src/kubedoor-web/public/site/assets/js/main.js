@@ -1,5 +1,5 @@
 /* ==========================================================================
-   花折 · KubeDoor — landing page interactions
+   KubeSinozo — landing page interactions
    原生 JS（经典脚本，无模块 / 无依赖），file:// 下也能运行。
    ========================================================================== */
 (function () {
@@ -562,7 +562,7 @@
   })();
 
   /* ------------------------------------------------------------------
-     hero console: scripted 花折 AI conversation
+     hero console: scripted KubeSinozo AI conversation
      ------------------------------------------------------------------ */
   (function consoleDemo() {
     var box = $('[data-demo]');
@@ -650,7 +650,7 @@
     function aiMeta() {
       var m = el('div', 'msg-meta');
       m.appendChild(el('span', 'ai-mini', 'AI'));
-      m.appendChild(doc.createTextNode('花折 AI · ' + CLUSTER));
+      m.appendChild(doc.createTextNode('KubeSinozo AI · ' + CLUSTER));
       return m;
     }
 

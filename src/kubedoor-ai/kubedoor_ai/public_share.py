@@ -576,7 +576,7 @@ def _render_tool(tool: dict) -> str:
 
 def _render_message(message: dict) -> str:
     role = message.get("role")
-    role_label = {"user": "提问人", "assistant": "花折 AI", "system": "系统"}.get(role, "花折 AI")
+    role_label = {"user": "提问人", "assistant": "KubeSinozo AI", "system": "系统"}.get(role, "KubeSinozo AI")
     role_class = "user" if role == "user" else "assistant"
     created = html.escape(_format_time(message.get("created_at")))
     if message.get("mcp"):
@@ -795,7 +795,7 @@ def render_public_share(snapshot: dict) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<title>{title} · 花折 AI</title>
+<title>{title} · KubeSinozo AI</title>
 <style>{_PUBLIC_PAGE_CSS}</style>
 </head>
 <body>
@@ -814,7 +814,7 @@ def render_public_share(snapshot: dict) -> str:
   <main class="messages">
     {''.join(messages)}
   </main>
-  <footer class="footer">由 KubeDoor 花折 AI 生成 · 内容已脱敏 · 快照时间 {html.escape(shared_at)}</footer>
+  <footer class="footer">由 KubeDoor KubeSinozo AI 生成 · 内容已脱敏 · 快照时间 {html.escape(shared_at)}</footer>
 </div>
 </body>
 </html>
@@ -836,7 +836,7 @@ const HEADERS = {
 };
 const MISSING = `<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow"><title>分享不存在 · 花折 AI</title>
+<meta name="robots" content="noindex, nofollow"><title>分享不存在 · KubeSinozo AI</title>
 <style>
 body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f4f6fb;color:#1f2430;
 font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}

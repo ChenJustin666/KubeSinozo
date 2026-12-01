@@ -26,7 +26,7 @@ from kubedoor_ai.permissions import OP_NAMES
 
 
 CONTROL_MESSAGES = {
-    "controlled": "受花折资源管控：准入控制会把副本数、requests/limits、JVM 参数和滚动策略改写成管控表的值",
+    "controlled": "受KubeSinozo资源管控：准入控制会把副本数、requests/limits、JVM 参数和滚动策略改写成管控表的值",
     "cluster_off": "集群未开启准入控制，不受管控",
     "namespace_off": "命名空间不在准入控制的管控列表中，不受管控",
     "namespace_ignored": "命名空间带 kubedoor-ignore 标签，准入控制不处理，不受管控",

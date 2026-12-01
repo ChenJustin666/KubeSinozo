@@ -21,7 +21,7 @@ import {
 
 defineOptions({ name: "IstioRollbackDialog" });
 
-/** 回退集群里的 VirtualService:花折下发、回退、删除它之前,都先备份集群里当时的内容(每个集群留最近几份);
+/** 回退集群里的 VirtualService:KubeSinozo下发、回退、删除它之前,都先备份集群里当时的内容(每个集群留最近几份);
  *  选一份,看过和集群现状的差异后写回集群。只改集群,不改组标准 */
 const props = defineProps<{
   groupId: number;
@@ -181,7 +181,7 @@ async function rollback(b: VSBackup) {
       <el-alert type="info" :closable="false" show-icon>
         <template #title>
           <div>
-            花折下发、回退、删除这个 VirtualService
+            KubeSinozo下发、回退、删除这个 VirtualService
             之前,都会先备份集群里当时的内容。回退就是把选中的备份写回集群(备份时集群里还没有的,回退就是删除);回退前也会备份,可以撤销。
           </div>
           <div v-if="bound">
@@ -205,7 +205,7 @@ async function rollback(b: VSBackup) {
           row-key="id"
           class="rb-table"
           :row-class-name="rowClass"
-          empty-text="还没有备份:花折下发、回退、删除这个 VirtualService 之前才会备份"
+          empty-text="还没有备份:KubeSinozo下发、回退、删除这个 VirtualService 之前才会备份"
           @row-click="select"
         >
           <el-table-column label="备份时间" width="170">

@@ -58,7 +58,7 @@ def create_mcp(service, token):
     async def restart_deployment(namespace: str, deployment: str, k8s: str) -> dict:
         return await invoke("restart_deployment", k8s, namespace, deployment)
 
-    @server.tool(description="扩缩容 Deployment；需要批准时返回浏览器链接。mode=persistent（默认）受花折资源管控时同时写入管控副本数，temporary 只临时扩缩")
+    @server.tool(description="扩缩容 Deployment；需要批准时返回浏览器链接。mode=persistent（默认）受KubeSinozo资源管控时同时写入管控副本数，temporary 只临时扩缩")
     async def scale_deployment(namespace: str, deployment: str, replicas: int, k8s: str, mode: str = "persistent") -> dict:
         return await invoke("scale_deployment", k8s, namespace, deployment, replicas=replicas, mode=mode)
 

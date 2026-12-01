@@ -863,7 +863,7 @@ watch(
     <template #header>
       <div class="ai-header">
         <AIBrandAvatar :size="32" />
-        <span class="ai-title">花折 AI</span>
+        <span class="ai-title">KubeSinozo AI</span>
         <el-tag
           v-if="ai.scope.env && ai.readOnly"
           size="small"

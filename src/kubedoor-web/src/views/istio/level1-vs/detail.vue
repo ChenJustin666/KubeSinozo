@@ -202,7 +202,7 @@ async function resetFrom(c: VSClusterRow) {
 
 async function unbind(c: VSClusterRow) {
   await ElMessageBox.confirm(
-    `不再部署到 ${c.k8s_name}?只删除花折里的部署关系和该集群的 hosts,集群里的 VirtualService 不受影响(如需删除请到集群处理)。`,
+    `不再部署到 ${c.k8s_name}?只删除KubeSinozo里的部署关系和该集群的 hosts,集群里的 VirtualService 不受影响(如需删除请到集群处理)。`,
     "不再部署到该集群",
     { type: "warning" }
   );
@@ -232,7 +232,7 @@ async function deleteLive(c: VSClusterRow) {
       ? vnode(
           "p",
           null,
-          "组标准部署到了该集群:同时不再部署(删除花折里该集群的 hosts 和域名),组标准和其他集群不受影响。"
+          "组标准部署到了该集群:同时不再部署(删除KubeSinozo里该集群的 hosts 和域名),组标准和其他集群不受影响。"
         )
       : null,
     vnode(
@@ -441,7 +441,7 @@ onMounted(load);
                 <el-tooltip
                   v-if="row.bound || row.in_cluster || row.backup_count"
                   :disabled="row.backup_count > 0"
-                  content="还没有备份:花折下发、回退、删除这个 VirtualService 之前才会备份"
+                  content="还没有备份:KubeSinozo下发、回退、删除这个 VirtualService 之前才会备份"
                   placement="top"
                 >
                   <span class="op">

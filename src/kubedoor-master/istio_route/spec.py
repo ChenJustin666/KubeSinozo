@@ -57,7 +57,7 @@ SCOPE_NOT_INCLUDED = 'not_included'      # 一条包含规则都没匹配上
 
 # 集群格子的状态
 SYNCED = 'synced'        # 集群现状 = 组标准 + 该集群 hosts
-PENDING = 'pending'      # 不一致,但集群里仍是上次下发(或纳管时)的内容:花折这边改了还没下发
+PENDING = 'pending'      # 不一致,但集群里仍是上次下发(或纳管时)的内容:KubeSinozo这边改了还没下发
 DIFF = 'diff'            # 集群里不是上次下发的内容:有人直接改过集群、回退过,或纳管后从未下发且不同
 MISSING = 'missing'      # 纳入了该集群,但集群里没有这个 VS
 INCOMPLETE = 'incomplete'  # 有规则的域名条件还没设置该集群的域名,设置后才能下发
