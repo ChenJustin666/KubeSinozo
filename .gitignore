@@ -15,4 +15,5 @@ deploy/kubedoor.conf
 .local/
 .codegraph/
 Research/
+.workbuddy/
 
