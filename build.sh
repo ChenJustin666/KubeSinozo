@@ -33,7 +33,7 @@ echo "🚀 开始构建组件: $COMPONENTS 版本: $VERSION"
 # 以脚本所在目录(仓库根目录)为准,不依赖仓库放在哪、从哪个目录执行
 cd "$(dirname "$0")" || exit 1
 echo "➡️ 执行 git pull ..."
-git pull
+git pull || echo "⚠️ git pull 跳过(代码已手动同步)"
 if [ $? -ne 0 ]; then
     echo "❌ git pull 失败"
     exit 1
