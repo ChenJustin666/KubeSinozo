@@ -427,7 +427,7 @@
           <div class="warning-box">
             <p>请按格式填写高峰时段。</p>
             <p>
-              开启后，每日凌晨1点会自动采集前一天的数据，并将10天内最大资源消耗日的数据更新到管控表，可在KubeDoor-master所在K8S的CronJobs中修改。
+              开启后，每日凌晨1点会自动采集前一天的数据，并将10天内最大资源消耗日的数据更新到管控表，可在KubeSinozo-master所在K8S的CronJobs中修改。
             </p>
           </div>
         </el-form>

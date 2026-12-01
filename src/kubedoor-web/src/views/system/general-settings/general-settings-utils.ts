@@ -188,7 +188,7 @@ export const FIELDS: Record<GeneralSettingKey, FieldMeta> = {
     secret: true,
     placeholder: "例如 http://192.0.2.11:8428",
     // 格式说明按时序库类型变化，见 fieldHint
-    hint: "KubeDoor 查询指标用，由 master 在服务端访问，要能从 master 所在的 Pod 访问到。"
+    hint: "KubeSinozo 查询指标用，由 master 在服务端访问，要能从 master 所在的 Pod 访问到。"
   },
   metrics_write_url: {
     label: "远程写地址",
@@ -211,7 +211,7 @@ export const FIELDS: Record<GeneralSettingKey, FieldMeta> = {
       "要和时序库里已有数据的标签一致；修改不会改 vmalert 规则、Alertmanager 分组、Grafana 看板和已安装集群的采集配置，一般只在接入已有监控时才需要改。"
   },
   kubedoor_exturl: {
-    label: "KubeDoor 访问地址",
+    label: "KubeSinozo 访问地址",
     rule: "url",
     url: { base: true },
     input: "text",
@@ -227,7 +227,7 @@ export const FIELDS: Record<GeneralSettingKey, FieldMeta> = {
     input: "text",
     wide: true,
     placeholder: "可选，例如 http://alertmanager.example.com:9093",
-    hint: "可选。没有 KubeDoor 访问地址时，告警屏蔽链接退回到这个地址。"
+    hint: "可选。没有 KubeSinozo 访问地址时，告警屏蔽链接退回到这个地址。"
   },
   oss_url: {
     label: "对象存储上传地址",
@@ -244,7 +244,7 @@ export const FIELDS: Record<GeneralSettingKey, FieldMeta> = {
     rule: "image_repo",
     input: "text",
     wide: true,
-    hint: "KubeDoor Agent 镜像从这里拉取：<镜像仓库>/kubedoor-agent:<版本>。"
+    hint: "KubeSinozo Agent 镜像从这里拉取：<镜像仓库>/kubedoor-agent:<版本>。"
   },
   image_vmagent: {
     label: "vmagent 镜像",

@@ -1,5 +1,5 @@
 // 链路追踪配置页的纯函数：字段映射元数据、表单 ↔ 提交数据、校验（规则同 master tracing/config.py）、
-// 识别结果的套用、测试结果和 Jaeger 后端能力的说明文字、链路里的集群取值和 KubeDoor 集群的对照。
+// 识别结果的套用、测试结果和 Jaeger 后端能力的说明文字、链路里的集群取值和 KubeSinozo 集群的对照。
 // 单测 tests/tracing.test.cjs 用 esbuild 单文件编译加载，这里只能 import type，不能 import 别的模块。
 import type {
   CodeInfoHeader,
@@ -37,7 +37,7 @@ export const CLUSTER_KEY_MAX_LENGTH = 128;
 export const TRACE_JSON_MAX_BYTES = 5 * 1024 * 1024;
 
 /** 帮助文档（建表语句、只读账号都在里面） */
-export const HELP_URL = `https://github.com/CassInfra/KubeDoor/blob/main/help/${encodeURIComponent("链路追踪配置说明.md")}`;
+export const HELP_URL = `https://github.com/CassInfra/KubeSinozo/blob/main/help/${encodeURIComponent("链路追踪配置说明.md")}`;
 
 /** Agent 管理页（维护集群别名） */
 export const AGENT_PAGE = "/workbench/index";
@@ -783,7 +783,7 @@ export function applyAllSuggestions(
 }
 
 // ---------------------------------------------------------------------------
-// 集群：链路里的取值 ↔ KubeDoor 的集群名和别名
+// 集群：链路里的取值 ↔ KubeSinozo 的集群名和别名
 // ---------------------------------------------------------------------------
 /** 取值等于集群名或某个别名的集群（区分大小写，和搜索时的精确匹配一致） */
 export function matchEnvs(value: string, clusters: TracingCluster[]): string[] {
@@ -1010,7 +1010,7 @@ export function clusterKeyCheck(
     const values = (resource.examples ?? []).join("、");
     return {
       type: "warning",
-      text: `样本里有资源属性 ${key}，但取值${values ? `（${values}）` : ""}对不上 KubeDoor 的集群名或别名：到 Agent 管理页给对应集群加别名，别名填链路里的取值`
+      text: `样本里有资源属性 ${key}，但取值${values ? `（${values}）` : ""}对不上 KubeSinozo 的集群名或别名：到 Agent 管理页给对应集群加别名，别名填链路里的取值`
     };
   }
   if (entries.length)

@@ -528,7 +528,7 @@ onBeforeUnmount(() => {
   line-height: 28px;
   letter-spacing: 2px;
 
-  /* 呼应背景里 KubeDoor 前那道青色竖线 */
+  /* 呼应背景里 KubeSinozo 前那道青色竖线 */
   &::before {
     position: absolute;
     top: 5px;

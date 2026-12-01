@@ -307,7 +307,7 @@ onBeforeUnmount(() => window.removeEventListener("beforeunload", beforeUnload));
           />
           <el-alert type="info" :closable="false" show-icon class="block-alert">
             <template #title>
-              建议给 KubeDoor 建只读账号：ClickHouse 用只读用户，只授权日志库的
+              建议给 KubeSinozo 建只读账号：ClickHouse 用只读用户，只授权日志库的
               SELECT；Elasticsearch 只给日志索引的读权限。做法见
               <a
                 :href="HELP_URL"

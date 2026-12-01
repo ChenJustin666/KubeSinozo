@@ -714,7 +714,7 @@ async function copyShareLink(code = ai.shareCode) {
     code
   );
   if (await copyText(link)) {
-    ElMessage.success("分享链接已复制，对方登录 KubeDoor 后即可查看。");
+    ElMessage.success("分享链接已复制，对方登录 KubeSinozo 后即可查看。");
     return;
   }
   await ElMessageBox.alert(link, "分享链接（请手动复制）", {
@@ -769,7 +769,7 @@ async function publishPublicShare() {
   if (readOnlyActive.value) return;
   await action(async () => {
     await ElMessageBox.confirm(
-      "将当前会话发布成公网快照：任何拿到链接的人都能打开，不需要登录 KubeDoor；只包含发布时的内容，之后的新消息不会同步；工具调用只显示名称，不能展开参数和结果；正文会自动脱敏密码、令牌、API Key、IP、邮箱、手机号等，集群名、命名空间等业务标识请自行确认可以公开。再次发布会生成新链接，旧链接失效。",
+      "将当前会话发布成公网快照：任何拿到链接的人都能打开，不需要登录 KubeSinozo；只包含发布时的内容，之后的新消息不会同步；工具调用只显示名称，不能展开参数和结果；正文会自动脱敏密码、令牌、API Key、IP、邮箱、手机号等，集群名、命名空间等业务标识请自行确认可以公开。再次发布会生成新链接，旧链接失效。",
       "发布公网分享",
       {
         type: "warning",

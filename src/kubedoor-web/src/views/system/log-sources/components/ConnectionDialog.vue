@@ -216,7 +216,7 @@ function confirm() {
               isClickHouse
                 ? "ClickHouse 的 HTTP 接口（默认端口 8123，HTTPS 一般是 8443）；集群部署时填能查到分布式表的节点或负载均衡地址"
                 : "Elasticsearch / OpenSearch 的地址；前面有网关时可以带路径前缀，例如 https://gateway.example.com/es"
-            }}。由 KubeDoor 控制端（kubedoor-master）直接访问
+            }}。由 KubeSinozo 控制端（kubedoor-master）直接访问
           </div>
         </el-form-item>
         <el-form-item v-if="!isClickHouse" label="认证方式">

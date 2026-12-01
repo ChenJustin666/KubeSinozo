@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// 「集群」卡片：左边是集群列表（KubeDoor 已登记的 + 配置里有但已不在的），右边是选中集群的说明和日志源绑定
+// 「集群」卡片：左边是集群列表（KubeSinozo 已登记的 + 配置里有但已不在的），右边是选中集群的说明和日志源绑定
 import { computed, reactive, ref, watch } from "vue";
 import { ElMessageBox } from "element-plus";
 import { message } from "@/utils/message";
@@ -203,7 +203,7 @@ function previewDraft(binding: BindingForm) {
       每个集群的日志在哪：给集群绑定日志源，填这个集群的表 /
       索引和区分集群的过滤条件。AI
       在某个集群里提问时只能查这个集群绑定了的日志源，查询里一定带上这里的表 /
-      索引和过滤条件。集群列表来自 KubeDoor 已登记的集群（<router-link
+      索引和过滤条件。集群列表来自 KubeSinozo 已登记的集群（<router-link
         :to="AGENT_PAGE"
         class="link"
         >Agent 管理</router-link
@@ -292,7 +292,7 @@ function previewDraft(binding: BindingForm) {
           type="warning"
           :closable="false"
           show-icon
-          title="KubeDoor 里已经没有这个集群（可能改名或删除了）：AI 不会用到这里的配置，确认不要了可以删除"
+          title="KubeSinozo 里已经没有这个集群（可能改名或删除了）：AI 不会用到这里的配置，确认不要了可以删除"
           class="block-alert"
         />
 

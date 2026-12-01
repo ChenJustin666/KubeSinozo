@@ -96,7 +96,7 @@ export const DESCRIBE_MAX_VALUES = 10;
 export const DESCRIBE_MAX_SAMPLES = 2;
 
 /** 帮助文档（只读账号、各种日志源的配置示例都在里面） */
-export const HELP_URL = `https://github.com/CassInfra/KubeDoor/blob/main/help/${encodeURIComponent("历史日志配置说明.md")}`;
+export const HELP_URL = `https://github.com/CassInfra/KubeSinozo/blob/main/help/${encodeURIComponent("历史日志配置说明.md")}`;
 /** Agent 管理页（维护集群别名） */
 export const AGENT_PAGE = "/workbench/index";
 /** 链路追踪配置页（关联字段里的链路 ID 接着查链路） */
@@ -1881,7 +1881,7 @@ export const removeBinding = (
   )
 });
 
-/** 删除集群（只用于已不在 KubeDoor 里的集群）：它的说明和绑定一起删 */
+/** 删除集群（只用于已不在 KubeSinozo 里的集群）：它的说明和绑定一起删 */
 export const removeCluster = (
   form: LogSourcesForm,
   env: string
@@ -1926,13 +1926,13 @@ export interface ClusterRow {
   env: string;
   aliases: string[];
   online: boolean;
-  /** KubeDoor 里已登记（k8s_agent_status）；配置里有但已经不在的为 false */
+  /** KubeSinozo 里已登记（k8s_agent_status）；配置里有但已经不在的为 false */
   registered: boolean;
   bindings: number;
   hasNote: boolean;
 }
 
-/** 集群列表：KubeDoor 已登记的（按 env 排序）在前，配置里有但已不在的标「未登记」排在后面 */
+/** 集群列表：KubeSinozo 已登记的（按 env 排序）在前，配置里有但已不在的标「未登记」排在后面 */
 export function clusterRows(
   form: LogSourcesForm,
   known: LogKnownCluster[] | null | undefined
@@ -2009,7 +2009,7 @@ export function testRows(result: LogConnectionTest): InfoRow[] {
       label: "只读",
       value: level
         ? `是（readonly = ${level}）`
-        : "否：建议给 KubeDoor 建只读账号（见帮助文档）",
+        : "否：建议给 KubeSinozo 建只读账号（见帮助文档）",
       warn: !level
     },
     {
@@ -2982,7 +2982,7 @@ export interface DraftBindingRow {
   exists: boolean;
   /** 日志源在表单里已有（不依赖草稿里的新日志源是否勾选） */
   existingSource: boolean;
-  /** KubeDoor 里已登记的集群 */
+  /** KubeSinozo 里已登记的集群 */
   registered: boolean;
   /** 表 / 索引格式不对（按日志源的连接类型检查）：应用后要改 */
   problem: string;

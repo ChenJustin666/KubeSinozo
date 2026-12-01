@@ -407,7 +407,7 @@ export interface TracingConfig {
   clickhouse: TracingClickHouse;
 }
 
-/** KubeDoor 的集群和别名(Agent 管理页维护) */
+/** KubeSinozo 的集群和别名(Agent 管理页维护) */
 export interface TracingCluster {
   env: string;
   aliases: string[];
@@ -458,7 +458,7 @@ export interface TracingJaegerTest {
   error?: string;
 }
 
-/** 链路里的集群取值和它对上的 KubeDoor 集群(对不上或有歧义为 null) */
+/** 链路里的集群取值和它对上的 KubeSinozo 集群(对不上或有歧义为 null) */
 export interface TracingClusterValue {
   value: string;
   env: string | null;
@@ -496,7 +496,7 @@ export interface TracingObservedKey {
   examples: string[];
 }
 
-/** 识别字段:取值能对上 KubeDoor 集群名或别名的资源属性 */
+/** 识别字段:取值能对上 KubeSinozo 集群名或别名的资源属性 */
 export interface TracingClusterCandidate {
   key: string;
   values: TracingClusterValue[];
@@ -701,7 +701,7 @@ export interface LogSourcesConfig {
   clusters: LogCluster[];
 }
 
-/** KubeDoor 已登记的集群(k8s_agent_status),按 env 排序 */
+/** KubeSinozo 已登记的集群(k8s_agent_status),按 env 排序 */
 export interface LogKnownCluster {
   env: string;
   aliases: string[];

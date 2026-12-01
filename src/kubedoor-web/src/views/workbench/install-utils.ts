@@ -155,7 +155,7 @@ export function installValidation(options: AgentInstallOptions): string {
     return "集群标识只能包含字母、数字、下划线和中划线，最长 64 位";
   if (options.namespace !== "kubedoor")
     return "Agent 只能安装到 kubedoor 命名空间，不能修改";
-  if (!options.master_url.trim()) return "请填写目标集群可访问的 KubeDoor 地址";
+  if (!options.master_url.trim()) return "请填写目标集群可访问的 KubeSinozo 地址";
   try {
     const address = new URL(options.master_url);
     if (
@@ -164,9 +164,9 @@ export function installValidation(options: AgentInstallOptions): string {
       address.username ||
       address.password
     )
-      return "KubeDoor 地址应为不含账号口令的 HTTP 或 HTTPS 地址";
+      return "KubeSinozo 地址应为不含账号口令的 HTTP 或 HTTPS 地址";
   } catch {
-    return "请输入有效的 KubeDoor 地址，例如 https://kubedoor.example.com";
+    return "请输入有效的 KubeSinozo 地址，例如 https://kubedoor.example.com";
   }
   return "";
 }

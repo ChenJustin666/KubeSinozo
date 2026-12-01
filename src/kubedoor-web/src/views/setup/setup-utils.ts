@@ -291,7 +291,7 @@ export function suggestedPublicURL(origin: string): string {
 }
 
 /**
- * 自动获取的 KubeDoor 访问地址：优先用当前打开安装页面的地址；
+ * 自动获取的 KubeSinozo 访问地址：优先用当前打开安装页面的地址；
  * 用本机回环（端口转发）打开时，改用安装服务给出的 Web NodePort 地址（节点 IP + NodePort）。
  */
 export function autoPublicURL(origin: string, nodePortURL?: string): string {
@@ -431,7 +431,7 @@ export function metricsPayload(form: MetricsSettings): MetricsSettings {
 }
 
 export function publicURL(value: string): string {
-  const url = urlInput(value, "KubeDoor 访问地址", true);
+  const url = urlInput(value, "KubeSinozo 访问地址", true);
   if (isLoopback(new URL(url).hostname))
     throw new Error(
       "访问地址必须能从目标集群访问，不能填写 localhost 或回环地址。"

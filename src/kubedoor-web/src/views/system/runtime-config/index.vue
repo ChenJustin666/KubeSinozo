@@ -260,7 +260,7 @@
       </el-table>
       <ul class="rules">
         <li>
-          返回 HTTP 200,body 是 JSON 对象:KubeDoor
+          返回 HTTP 200,body 是 JSON 对象:KubeSinozo
           原样展示(弹窗里格式化成可以按层级折叠的
           JSON),上面的字段是建议,没有的就不显示;AI
           获取时按这些字段整理,密码、密钥换成占位符
@@ -282,7 +282,7 @@
         </li>
         <li>
           返回的是明文配置(含密码):网页上只有「查看运行配置」权限的账号能获取(「权限与审批」里默认读写及以上),每次获取都记操作审计(谁、哪个服务、结果和耗时,不记配置值);接口自己也要认证(比如上面的
-          Bearer 令牌),只给 KubeDoor 调用
+          Bearer 令牌),只给 KubeSinozo 调用
         </li>
       </ul>
     </el-card>
@@ -333,7 +333,7 @@ const REQUEST_FIELDS: { field: string; required: string; desc: string }[] = [
   {
     field: "k8s",
     required: "是",
-    desc: "集群名(KubeDoor 里的 K8S 集群名称)"
+    desc: "集群名(KubeSinozo 里的 K8S 集群名称)"
   },
   { field: "namespace", required: "是", desc: "命名空间" },
   {
@@ -354,7 +354,7 @@ const REQUEST_FIELDS: { field: string; required: string; desc: string }[] = [
   {
     field: "keys",
     required: "否",
-    desc: "按配置名过滤的正则,不区分大小写:只返回名称匹配的配置项和环境变量。用户在弹窗里填的原样转给接口(最长 500 字符,KubeDoor 不检查正则语法,不合法请返回 400 和原因)"
+    desc: "按配置名过滤的正则,不区分大小写:只返回名称匹配的配置项和环境变量。用户在弹窗里填的原样转给接口(最长 500 字符,KubeSinozo 不检查正则语法,不合法请返回 400 和原因)"
   },
   {
     field: "detail",

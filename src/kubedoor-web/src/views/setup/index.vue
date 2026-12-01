@@ -89,8 +89,8 @@ let submissions = 0;
 let agentFilledFor = "";
 /** 等待选择是否安装 Agent 时慢速轮询，到点自动收尾或其他页面操作后能及时更新 */
 const AGENT_CHOICE_POLL = 15000;
-/** 第 6 步的标题和勾选项：在控制端所在的 K8S 同时安装 KubeDoor-agent */
-const AGENT_CHOICE_TITLE = "在 KubeDoor 控制端的 K8S 同时安装 KubeDoor-agent";
+/** 第 6 步的标题和勾选项：在控制端所在的 K8S 同时安装 KubeSinozo-agent */
+const AGENT_CHOICE_TITLE = "在 KubeSinozo 控制端的 K8S 同时安装 KubeSinozo-agent";
 
 const steps = [
   { title: "环境检查", note: "确认安装位置与环境" },
@@ -181,10 +181,10 @@ const agentDeadline = computed(() =>
 const agentTitle = computed(
   () =>
     ({
-      running: "正在控制端的 K8S 安装 KubeDoor-agent",
-      succeeded: "KubeDoor-agent 已上线，正在完成安装",
-      partial: "KubeDoor-agent 已上线，指标采集验证未通过",
-      failed: "KubeDoor-agent 安装未完成",
+      running: "正在控制端的 K8S 安装 KubeSinozo-agent",
+      succeeded: "KubeSinozo-agent 已上线，正在完成安装",
+      partial: "KubeSinozo-agent 已上线，指标采集验证未通过",
+      failed: "KubeSinozo-agent 安装未完成",
       skipped: "正在完成安装"
     })[agentStatus.value] || AGENT_CHOICE_TITLE
 );
@@ -256,7 +256,7 @@ const autoURL = computed(() =>
 const publicURLNote = computed(() => {
   const url = basics.public_url.trim().replace(/\/+$/, "");
   const usage =
-    "其他集群的 Agent 通过这个地址连接 KubeDoor，告警通知里的链接也指向它。";
+    "其他集群的 Agent 通过这个地址连接 KubeSinozo，告警通知里的链接也指向它。";
   if (!url) return `未能自动获取，请填写访问地址。${usage}`;
   if (editingURL.value)
     return `${usage}请确认各目标集群都能访问，不能填写本机地址或临时端口转发地址。`;
@@ -371,7 +371,7 @@ function notifyCompletion(previous: string | undefined, id: string) {
     !successNotified.has(id)
   ) {
     successNotified.add(id);
-    ElMessage.success("所有选定服务与最终检查均已通过，KubeDoor 安装成功。");
+    ElMessage.success("所有选定服务与最终检查均已通过，KubeSinozo 安装成功。");
   }
 }
 
@@ -838,7 +838,7 @@ onBeforeUnmount(() => {
   <div class="setup-page">
     <header class="setup-topbar">
       <div class="setup-brand">
-        <span class="brand-mark">K</span>KubeDoor<span class="brand-caption"
+        <span class="brand-mark">K</span>KubeSinozo<span class="brand-caption"
           >安装向导</span
         >
       </div>
@@ -856,7 +856,7 @@ onBeforeUnmount(() => {
         <div class="eyebrow">LET’S GET STARTED</div>
         <h1>让集群管理，<br />从简单开始。</h1>
         <p class="rail-intro">
-          连接已有数据库，完成基础设置。<br />其余的，交给 KubeDoor。
+          连接已有数据库，完成基础设置。<br />其余的，交给 KubeSinozo。
         </p>
         <ol class="setup-steps">
           <li
@@ -890,7 +890,7 @@ onBeforeUnmount(() => {
           数据库，以及一个可访问的时序数据库。安装完成后，即可接入集群。
         </div>
       </aside>
-      <section class="setup-card" aria-label="KubeDoor 安装设置">
+      <section class="setup-card" aria-label="KubeSinozo 安装设置">
         <div class="card-heading">
           <span>STEP {{ stepLabel(step) }} / {{ stepLabel(steps.length) }}</span
           ><span v-if="task" class="saved-note">安装进度自动保存</span>
@@ -908,7 +908,7 @@ onBeforeUnmount(() => {
           class="setup-panel"
           @submit.prevent="unlock"
         >
-          <h2>欢迎使用 KubeDoor</h2>
+          <h2>欢迎使用 KubeSinozo</h2>
           <p class="subtitle">验证安装密钥后，开始配置或继续已有安装。</p>
           <div class="setup-callout">
             安装密钥由 Web
@@ -946,7 +946,7 @@ onBeforeUnmount(() => {
               <div
                 class="arch"
                 role="img"
-                aria-label="KubeDoor 架构：用户通过浏览器访问 kubedoor-master 控制端，各 K8S 集群的 kubedoor-agent 主动连接控制端"
+                aria-label="KubeSinozo 架构：用户通过浏览器访问 kubedoor-master 控制端，各 K8S 集群的 kubedoor-agent 主动连接控制端"
               >
                 <div class="arch-user">
                   <span class="arch-avatar" aria-hidden="true">
@@ -1316,7 +1316,7 @@ onBeforeUnmount(() => {
                     />
                   </div>
                   <div class="full">
-                    <label for="public-url">KubeDoor 访问地址</label>
+                    <label for="public-url">KubeSinozo 访问地址</label>
                     <div class="url-field">
                       <input
                         id="public-url"
@@ -1542,7 +1542,7 @@ onBeforeUnmount(() => {
             <template v-else-if="!executing">
               <h2>准备好了，开始安装</h2>
               <p class="subtitle">
-                确认下面的信息，KubeDoor 将自动部署并逐项检查。
+                确认下面的信息，KubeSinozo 将自动部署并逐项检查。
               </p>
               <dl class="summary-list">
                 <div>
@@ -1612,7 +1612,7 @@ onBeforeUnmount(() => {
               <div class="control-ready" role="status">
                 <span class="control-ready-mark" aria-hidden="true">✓</span>
                 <div>
-                  <b>KubeDoor 控制端组件安装完成</b>
+                  <b>KubeSinozo 控制端组件安装完成</b>
                   <p>全部服务与最终检查均已通过。</p>
                 </div>
               </div>
@@ -1620,7 +1620,7 @@ onBeforeUnmount(() => {
               <p class="subtitle">
                 {{
                   agentChoosing
-                    ? "可以顺便把控制端所在的集群接入 KubeDoor，也可以跳过，稍后在控制台接入。"
+                    ? "可以顺便把控制端所在的集群接入 KubeSinozo，也可以跳过，稍后在控制台接入。"
                     : "安装在后台进行，可以关闭页面，稍后回来查看结果。"
                 }}
               </p>
@@ -1731,7 +1731,7 @@ onBeforeUnmount(() => {
                     </li>
                   </ul>
                   <p>
-                    原来的 Agent 会改连当前控制端；如果另一套 KubeDoor
+                    原来的 Agent 会改连当前控制端；如果另一套 KubeSinozo
                     还在使用它，那套会失去这个集群。
                   </p>
                   <div class="takeover-actions">
@@ -1764,7 +1764,7 @@ onBeforeUnmount(() => {
                     /><span
                       ><b>{{ AGENT_CHOICE_TITLE }}</b
                       ><small
-                        >接入后即可在 KubeDoor
+                        >接入后即可在 KubeSinozo
                         中管理本集群的资源、日志、终端和监控。</small
                       ></span
                     ></label
@@ -2193,7 +2193,7 @@ onBeforeUnmount(() => {
       </section>
     </main>
     <footer class="page-footnote">
-      KubeDoor · 数据留在你的环境，管理回归简单
+      KubeSinozo · 数据留在你的环境，管理回归简单
     </footer>
   </div>
 </template>

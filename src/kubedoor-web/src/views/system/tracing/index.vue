@@ -339,7 +339,7 @@ function restoreAllFields() {
 async function clearPassword() {
   try {
     await ElMessageBox.confirm(
-      "清除后 KubeDoor 连接 ClickHouse 时不再带密码，适用于改用没有密码的账号。点底部的「保存」后生效；保存前点「测试」也按清除后的配置连接。",
+      "清除后 KubeSinozo 连接 ClickHouse 时不再带密码，适用于改用没有密码的账号。点底部的「保存」后生效；保存前点「测试」也按清除后的配置连接。",
       "清除 ClickHouse 密码",
       { type: "warning", confirmButtonText: "清除", cancelButtonText: "取消" }
     );
@@ -620,7 +620,7 @@ onBeforeUnmount(() => window.removeEventListener("beforeunload", beforeUnload));
               />
               <div class="hint">
                 填 Jaeger UI 的地址即可；Jaeger 配置了 base_path
-                时把路径带上，例如 https://ops.example.com/jaeger。由 KubeDoor
+                时把路径带上，例如 https://ops.example.com/jaeger。由 KubeSinozo
                 控制端（kubedoor-master）直接访问，要能从 master 所在的 Pod 连上
               </div>
             </el-form-item>
@@ -747,7 +747,7 @@ onBeforeUnmount(() => window.removeEventListener("beforeunload", beforeUnload));
         <el-card id="tracing-cluster" shadow="never" class="tracing-card">
           <template #header><strong>集群字段</strong></template>
           <p class="card-note">
-            一个 Jaeger 往往保存多个 K8S 集群的链路。KubeDoor
+            一个 Jaeger 往往保存多个 K8S 集群的链路。KubeSinozo
             用链路资源属性里的一个字段区分集群：AI
             在某个集群里提问时，搜索只返回这个集群的链路。按链路 ID
             查看时返回整条链路，包括其他集群的 Span。
@@ -795,11 +795,11 @@ onBeforeUnmount(() => window.removeEventListener("beforeunload", beforeUnload));
               处理器加的，一般是 <code>k8s.cluster.name</code>
             </li>
             <li>
-              不确定时用页面下方的「识别字段」取几条链路，取值能对上 KubeDoor
+              不确定时用页面下方的「识别字段」取几条链路，取值能对上 KubeSinozo
               集群的字段会列出来，点「设为集群字段」即可
             </li>
             <li>
-              链路里的取值要等于 KubeDoor
+              链路里的取值要等于 KubeSinozo
               的集群名，或者这个集群的某个别名：例如集群名是
               prod-penglai、链路里写的是 cassmall-prod-penglai，就到
               <router-link :to="AGENT_PAGE" class="link"
@@ -809,7 +809,7 @@ onBeforeUnmount(() => window.removeEventListener("beforeunload", beforeUnload));
             </li>
           </ul>
 
-          <div class="section-title">KubeDoor 的集群和别名</div>
+          <div class="section-title">KubeSinozo 的集群和别名</div>
           <el-table
             :data="clusterView.rows"
             border
@@ -860,7 +860,7 @@ onBeforeUnmount(() => window.removeEventListener("beforeunload", beforeUnload));
             :closable="false"
             show-icon
             class="block-alert"
-            title="这些取值对不上 KubeDoor 的集群名或别名"
+            title="这些取值对不上 KubeSinozo 的集群名或别名"
           >
             <div class="tag-list">
               <el-tooltip
@@ -875,7 +875,7 @@ onBeforeUnmount(() => window.removeEventListener("beforeunload", beforeUnload));
               </el-tooltip>
             </div>
             <div class="alert-text">
-              如果它们是 KubeDoor 里的集群，到
+              如果它们是 KubeSinozo 里的集群，到
               <router-link :to="AGENT_PAGE" class="link"
                 >Agent 管理</router-link
               >
@@ -964,7 +964,7 @@ onBeforeUnmount(() => window.removeEventListener("beforeunload", beforeUnload));
                 >；物化视图里取集群的属性要和上面的「集群字段」是同一个
               </li>
               <li>
-                建议给 KubeDoor 单独建一个只读账号（readonly =
+                建议给 KubeSinozo 单独建一个只读账号（readonly =
                 2，只授权这两张表的 SELECT），不要用 Jaeger 写数据的账号
               </li>
             </ul>
@@ -983,7 +983,7 @@ onBeforeUnmount(() => window.removeEventListener("beforeunload", beforeUnload));
                   placeholder="http://10.0.0.88:8123"
                 />
                 <div class="hint">
-                  ClickHouse 的 HTTP 接口（默认端口 8123），KubeDoor
+                  ClickHouse 的 HTTP 接口（默认端口 8123），KubeSinozo
                   控制端要能访问
                 </div>
               </el-form-item>
@@ -1140,7 +1140,7 @@ onBeforeUnmount(() => window.removeEventListener("beforeunload", beforeUnload));
                   label="最近 10 分钟 Span 数"
                   width="170"
                 />
-                <el-table-column label="对应的 KubeDoor 集群" min-width="220">
+                <el-table-column label="对应的 KubeSinozo 集群" min-width="220">
                   <template #default="{ row }">
                     <el-tag size="small" effect="plain" :type="row.label.type">
                       {{ row.label.text }}
@@ -1174,7 +1174,7 @@ onBeforeUnmount(() => window.removeEventListener("beforeunload", beforeUnload));
           </template>
           <ul class="rules first">
             <li>
-              告诉 KubeDoor 每类信息在链路的哪些属性里。OpenTelemetry 的 HTTP
+              告诉 KubeSinozo 每类信息在链路的哪些属性里。OpenTelemetry 的 HTTP
               语义约定有新旧两版：新版（如 Java Agent 2.x）用
               http.request.method、http.response.status_code、url.path、url.full、server.address、client.address；旧版用
               http.method、http.status_code、http.target、http.url、http.host、net.peer.name。默认两版都填上了
@@ -1507,7 +1507,7 @@ onBeforeUnmount(() => window.removeEventListener("beforeunload", beforeUnload));
               type="warning"
               :closable="false"
               show-icon
-              title="样本里没有哪个资源属性的取值能对上 KubeDoor 的集群名或别名"
+              title="样本里没有哪个资源属性的取值能对上 KubeSinozo 的集群名或别名"
             >
               <div class="alert-text">
                 按上面「集群字段」的说明给应用加上集群属性（例如

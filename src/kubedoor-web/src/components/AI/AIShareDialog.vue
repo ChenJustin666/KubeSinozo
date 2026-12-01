@@ -79,7 +79,7 @@ function changePublic(value: string | number | boolean) {
         ></span>
         <div class="share-card-copy">
           <div class="share-card-title">登录分享</div>
-          <p>同事登录 KubeDoor 后凭链接查看，之后的新消息也会同步。</p>
+          <p>同事登录 KubeSinozo 后凭链接查看，之后的新消息也会同步。</p>
         </div>
         <el-switch
           :model-value="loginShared"

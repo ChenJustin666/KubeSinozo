@@ -272,7 +272,7 @@ onBeforeUnmount(() => window.removeEventListener("beforeunload", beforeUnload));
       <div>
         <h2>通用配置</h2>
         <p>
-          KubeDoor
+          KubeSinozo
           运行时使用的配置，保存在数据库里，保存后马上生效，不用重启服务。每张卡片单独保存，只提交这张卡片里改过的项；标着「默认」的项没有单独设置过，跟随默认值。
         </p>
       </div>
@@ -370,9 +370,9 @@ onBeforeUnmount(() => window.removeEventListener("beforeunload", beforeUnload));
               :closable="false"
               show-icon
               class="card-alert"
-              title="只给 KubeDoor 自己用，修改不会同步到 Grafana、vmalert 和已安装集群"
+              title="只给 KubeSinozo 自己用，修改不会同步到 Grafana、vmalert 和已安装集群"
             >
-              这里的配置给 KubeDoor 自己用（查询指标、以后网页安装的 Agent
+              这里的配置给 KubeSinozo 自己用（查询指标、以后网页安装的 Agent
               写入指标）。Grafana 数据源、vmalert 和已安装集群的 vmagent
               用的是安装时写入的地址，修改这里不会跟着变，需要按部署文档手动同步。
             </el-alert>

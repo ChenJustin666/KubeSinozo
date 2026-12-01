@@ -111,7 +111,7 @@ onMounted(load);
         <p>
           把花折 AI 的会话发布成脱敏的静态快照到 Cloudflare
           Workers。公网链接不需要登录
-          KubeDoor；内容是发布时的快照，之后的新消息不会同步。
+          KubeSinozo；内容是发布时的快照，之后的新消息不会同步。
         </p>
       </div>
       <el-button :disabled="loading || saving" @click="load"
@@ -257,7 +257,7 @@ onMounted(load);
         </div>
       </div>
       <ul class="rule-list">
-        <li>公网链接不需要登录 KubeDoor，任何拿到链接的人都能查看。</li>
+        <li>公网链接不需要登录 KubeSinozo，任何拿到链接的人都能查看。</li>
         <li>
           只包含发布时的内容，之后的新消息不会同步。再次发布会生成新链接，旧链接失效。
         </li>

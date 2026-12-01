@@ -293,7 +293,7 @@ const REQUEST_FIELDS: {
 }[] = [
   {
     field: "k8s",
-    desc: "集群名(KubeDoor 里的 K8S 集群名称)",
+    desc: "集群名(KubeSinozo 里的 K8S 集群名称)",
     example: "prod"
   },
   { field: "namespace", desc: "命名空间", example: "vip" },

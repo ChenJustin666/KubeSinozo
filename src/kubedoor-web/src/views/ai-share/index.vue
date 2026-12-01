@@ -176,7 +176,7 @@ onBeforeUnmount(() => {
       >
         <template #extra>
           <el-button type="primary" @click="openConsole"
-            >打开 KubeDoor</el-button
+            >打开 KubeSinozo</el-button
           >
         </template>
       </el-result>

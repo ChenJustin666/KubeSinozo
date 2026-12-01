@@ -597,7 +597,7 @@ export interface AIMcpTestResult {
   server_info?: AIMcpServerInfo | null;
 }
 
-/** 历史日志「AI 生成说明」的请求：扫描结果（只放勾选的组）、KubeDoor 集群、已有配置的名字、管理员补充说明 */
+/** 历史日志「AI 生成说明」的请求：扫描结果（只放勾选的组）、KubeSinozo 集群、已有配置的名字、管理员补充说明 */
 export interface LogDescribeRequest {
   scan: {
     groups: LogScanGroup[];

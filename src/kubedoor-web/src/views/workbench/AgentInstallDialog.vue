@@ -577,7 +577,7 @@ async function forcePreflight() {
               ),
               h(
                 "p",
-                "原来的 Agent 会改连当前控制端；如果另一套 KubeDoor 还在使用它，那套会失去这个集群。"
+                "原来的 Agent 会改连当前控制端；如果另一套 KubeSinozo 还在使用它，那套会失去这个集群。"
               )
             ]
           : [])
@@ -790,8 +790,8 @@ onBeforeUnmount(() => {
           </p>
         </el-form>
         <p class="muted">
-          安装时 KubeDoor 服务端需要能访问目标 API Server；目标集群需要能访问
-          KubeDoor。
+          安装时 KubeSinozo 服务端需要能访问目标 API Server；目标集群需要能访问
+          KubeSinozo。
         </p>
       </template>
 
@@ -924,7 +924,7 @@ onBeforeUnmount(() => {
               里，控制端每次请求时带过去，改了马上生效。
             </div>
           </div>
-          <el-form-item label="目标集群可访问的 KubeDoor 地址" required>
+          <el-form-item label="目标集群可访问的 KubeSinozo 地址" required>
             <el-input
               v-model="options.master_url"
               placeholder="https://kubedoor.example.com"

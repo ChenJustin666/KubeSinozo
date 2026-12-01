@@ -185,7 +185,7 @@ function scan(conn: ConnectionForm) {
       </div>
     </template>
     <p class="card-note">
-      日志存在哪：KubeDoor
+      日志存在哪：KubeSinozo
       控制端（kubedoor-master）直接访问这些地址查日志，要能从 master 所在的 Pod
       连上。ClickHouse 用 HTTP 接口；Elasticsearch 7.10 及以上，OpenSearch
       也可以（不能用 ES|QL）。一个连接可以给多个日志源用。

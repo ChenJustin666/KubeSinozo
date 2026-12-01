@@ -451,7 +451,7 @@ export interface AIControlPlan {
 }
 
 /**
- * The plan the gateway builds from the KubeDoor resource-control (admission
+ * The plan the gateway builds from the KubeSinozo resource-control (admission
  * webhook) state of a Deployment; null for previews without one.
  */
 export function controlPlan(preview: unknown): AIControlPlan | null {

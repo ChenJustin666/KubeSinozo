@@ -112,7 +112,7 @@ export default {
       component: () => import("@/views/system/ai-usage/index.vue"),
       meta: {
         title: "AI 用量看板📊",
-        // Grafana 看板(KubeDoor-AI),管理员本来就能看到全部集群
+        // Grafana 看板(KubeSinozo-AI),管理员本来就能看到全部集群
         roles: ["admin"]
       }
     },

@@ -652,8 +652,8 @@ export const FALLBACK_PROVIDERS: ProviderSchema[] = [
         key: "hmac_header",
         label: "签名 Header 名",
         kind: "text",
-        default: "X-KubeDoor-Signature-256",
-        placeholder: "X-KubeDoor-Signature-256"
+        default: "X-KubeSinozo-Signature-256",
+        placeholder: "X-KubeSinozo-Signature-256"
       },
       {
         key: "hmac_secret",
@@ -733,8 +733,8 @@ export const FALLBACK_PROVIDERS: ProviderSchema[] = [
         key: "subject_prefix",
         label: "主题前缀",
         kind: "text",
-        default: "[KubeDoor]",
-        placeholder: "[KubeDoor]"
+        default: "[KubeSinozo]",
+        placeholder: "[KubeSinozo]"
       }
     ]
   }
