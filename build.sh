@@ -50,7 +50,7 @@ export BUILDX_NO_DEFAULT_ATTESTATIONS=1
 build_and_push() {
     local component=$1
     local component_dir="src/kubedoor-${component}"
-    local image="swr.cn-south-1.myhuaweicloud.com/starsl.cn/kubedoor-${component}:${VERSION}"
+    local image="registry.cn-beijing.aliyuncs.com/chenshengqun/kubedoor-${component}:${VERSION}"
 
     if [ ! -f "$component_dir/Dockerfile" ]; then
         echo "❌ 找不到 Dockerfile: $PWD/$component_dir/Dockerfile"
