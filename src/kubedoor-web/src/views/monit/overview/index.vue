@@ -692,25 +692,41 @@ const fetchAllData = async () => {
   isFetching.value = true;
   try {
     const envParam = selectedEnv.value || undefined;
-    const [promRes, podRes, eventRes, dailyRes] = await Promise.all([
+    // allSettled: 单个接口失败不再拖垮整页，各区块独立降级
+    const [prom, pod, event, daily] = await Promise.allSettled([
       getPromOverview(envParam),
       getTopPodAlerts(envParam),
       getTopEvents(envParam),
       getAlertDaily(envParam)
     ]);
-    const metrics = promRes.data ?? createPromOverviewMetrics();
+    const failures: string[] = [];
+    const pick = <T,>(r: PromiseSettledResult<T>, label: string): T | undefined => {
+      if (r.status === "fulfilled") return r.value;
+      failures.push(label);
+      console.warn(`[overview] ${label} 加载失败`, r.reason);
+      return undefined;
+    };
+    const promRes = pick(prom, "资源概览");
+    const podRes = pick(pod, "Pod告警TOP10");
+    const eventRes = pick(event, "异常事件TOP10");
+    const dailyRes = pick(daily, "告警趋势");
+
+    const metrics = promRes?.data ?? createPromOverviewMetrics();
     promOverview.value = metrics;
     summaryCards.value = buildPromSummaryCards(metrics);
-    lastUpdated.value = promRes.timestamp || dayjs().toISOString();
-    podAlerts.value = podRes.data ?? [];
-    eventTop10.value = (eventRes.data ?? []).map(item => ({
+    lastUpdated.value = promRes?.timestamp || dayjs().toISOString();
+    podAlerts.value = podRes?.data ?? [];
+    eventTop10.value = (eventRes?.data ?? []).map(item => ({
       ...item,
       env: (item as any).env ?? (item as any).k8s ?? ""
     }));
-    alertDaily.value = dailyRes.data ?? [];
+    alertDaily.value = dailyRes?.data ?? [];
     await nextTick();
     renderEventPie();
     renderAlertDailyBar();
+    if (failures.length) {
+      ElMessage.warning(`${failures.join("、")}加载失败，其余数据已正常显示`);
+    }
   } catch (error) {
     console.error(error);
     ElMessage.error("获取资源总览数据失败");

@@ -60,7 +60,7 @@ def _build_exception_events_sql(env: str | None, principal=None) -> tuple[str, L
         name,
         message,
         count,
-        round(count::numeric / sum(count) OVER () * 100, 2) AS ratio_percent
+        round(count::numeric / NULLIF(sum(count) OVER (), 0) * 100, 2) AS ratio_percent
     FROM
     (
         SELECT
@@ -128,7 +128,7 @@ def _build_pod_alerts_sql(env: str | None, principal=None) -> tuple[str, List[An
         pod,
         description,
         count_firing,
-        round(count_firing::numeric / sum(count_firing) OVER () * 100, 2) AS ratio_percent
+        round(count_firing::numeric / NULLIF(sum(count_firing) OVER (), 0) * 100, 2) AS ratio_percent
     FROM
     (
         SELECT
