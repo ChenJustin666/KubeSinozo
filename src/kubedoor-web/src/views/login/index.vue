@@ -193,6 +193,22 @@ onBeforeUnmount(() => {
       />
       <div class="login-stage__night" />
 
+      <!-- 品牌区:背景图上不再画文字,品牌用 HTML 绘制,位置对齐原来书法+标语所在的左侧留白 -->
+      <section class="login-brand" aria-label="KubeSinozo">
+        <img
+          class="login-brand__logo"
+          src="/ks-logo.svg"
+          alt=""
+          draggable="false"
+        />
+        <div class="login-brand__text">
+          <p class="login-brand__name">
+            <span>Kube</span><span class="login-brand__accent">Sinozo</span>
+          </p>
+          <p class="login-brand__tagline">云原生智能运维 · K8S 管控专家</p>
+        </div>
+      </section>
+
       <section
         class="login-card"
         :class="{ 'is-leaving': leaving }"
@@ -425,6 +441,92 @@ onBeforeUnmount(() => {
   width: 100%;
   height: 100%;
   pointer-events: none;
+}
+
+/* 品牌区:logo + KubeSinozo 字标,落在背景左侧原书法标语的位置 */
+.login-brand {
+  position: absolute;
+  top: 41%;
+  left: 6.5%;
+  z-index: 2;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  animation: login-item-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.25s backwards;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+
+  /* 窄屏 / 手机上背景左侧被裁掉,品牌只在登录框里显示 */
+  @media (aspect-ratio <= 1/1), (width <= 760px) {
+    display: none;
+  }
+}
+
+.login-brand__logo {
+  width: clamp(48px, 3.6vw, 72px);
+  height: auto;
+  filter: drop-shadow(0 6px 16px rgb(30 42 51 / 35%));
+}
+
+.login-brand__text {
+  position: relative;
+  padding-left: 16px;
+}
+
+/* 呼应登录框标题前那道青色竖线 */
+.login-brand__text::before {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 0;
+  width: 4px;
+  content: "";
+  background: linear-gradient(180deg, #7fe0ff, #2a93d0);
+  border-radius: 2px;
+  box-shadow: 0 0 10px rgb(92 206 245 / 70%);
+}
+
+.login-brand__name {
+  margin: 0;
+  font-size: clamp(32px, 2.7vw, 54px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 1px;
+  color: #23303c;
+  text-shadow: 0 2px 14px rgb(255 255 255 / 45%);
+
+  .is-dark & {
+    color: #e3ebf2;
+    text-shadow: 0 0 18px rgb(92 206 245 / 35%);
+  }
+}
+
+/* 公司名 Sinozo 用青色渐变点亮 */
+.login-brand__accent {
+  background: linear-gradient(120deg, #2a93d0, #5ccef5);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+
+  .is-dark & {
+    background: linear-gradient(120deg, #7fe0ff, #2a93d0);
+    background-clip: text;
+    -webkit-background-clip: text;
+  }
+}
+
+.login-brand__tagline {
+  margin: 8px 0 0;
+  font-size: clamp(13px, 1vw, 19px);
+  letter-spacing: 4px;
+  color: #1e2a33;
+  opacity: 0.72;
+
+  .is-dark & {
+    color: #e3ebf2;
+  }
 }
 
 /* 毛玻璃登录框:尽量通透,只靠模糊、细亮边和一点阴影跟背景区分 */

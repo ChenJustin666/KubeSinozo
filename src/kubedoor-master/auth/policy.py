@@ -376,6 +376,9 @@ RULES = (
     _rule('GET', '/api/runtime-config', 'op', env='query.env', op='config.view', write=False),
     _rule('POST', '/api/events/query', 'env_read', env='body.k8s'),
     _rule('GET', '/api/events/menu', 'env_read', env='query.k8s'),
+    # ---- 应用监控:查看指标按集群读权限(只读账号可看)----
+    _rule('GET', r'/api/app_monitor/(options|dashboard|metrics|series|metric)', 'env_read',
+          env='query.env'),
     # ---- 高峰期采集 ----
     _rule('GET', '/api/init_peak_data', 'op', env='query.env', op='control.edit'),
     _rule('GET', '/api/cron_peak_data', 'admin', write=True),  # CronJob 带内部 token(系统身份)调用

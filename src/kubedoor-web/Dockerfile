@@ -15,3 +15,5 @@ RUN pnpm run build
 FROM registry.cn-shenzhen.aliyuncs.com/starsl/nginx:alpine
 WORKDIR /www
 COPY --from=builder /kubedoor-web/dist dist/
+# 构建机 umask 可能把部分文件带成 640，nginx worker(非 root)读不了会 403 白屏，统一放开读权限
+RUN chmod -R a+rX /www/dist
